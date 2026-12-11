@@ -1,0 +1,30 @@
+{
+  "name": "ai-cook-001",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "capture": "node tools/capture.mjs --times ref",
+    "capture:video": "node tools/capture.mjs --all",
+    "compare": "node tools/compare.mjs",
+    "test": "vitest run",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "0.170.0",
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.49.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

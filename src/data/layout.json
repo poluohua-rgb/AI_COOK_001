@@ -1,0 +1,700 @@
+{
+ "units": "world units (\u2248 metres); Y up; floor top Y=0; +X = SW\u2192NE (screen up-right), +Z = NW\u2192SE (screen down-right)",
+ "ground": {
+  "snow": {
+   "y": -0.02,
+   "x": [
+    -40,
+    40
+   ],
+   "z": [
+    -40,
+    40
+   ],
+   "texture": "snow_ground.png",
+   "texWorldSize": 8
+  },
+  "road": {
+   "y": -0.01,
+   "x": [
+    8.6,
+    12.4
+   ],
+   "z": [
+    -40,
+    40
+   ],
+   "texture": "road_snow.png",
+   "texWorldSize": 3.8,
+   "nearLaneX": 9.55,
+   "farLaneX": 11.15
+  },
+  "roadCurb": {
+   "x": [
+    8.5,
+    8.75
+   ],
+   "z": [
+    -40,
+    40
+   ],
+   "height": 0.12,
+   "material": "snowbank"
+  },
+  "snowbankFar": {
+   "x": [
+    12.4,
+    13.8
+   ],
+   "z": [
+    -40,
+    40
+   ],
+   "height": 0.45,
+   "material": "snowbank"
+  },
+  "woodFloor": {
+   "x": [
+    -0.12,
+    8.42
+   ],
+   "z": [
+    -0.12,
+    7.12
+   ],
+   "top": 0.0,
+   "thickness": 0.14,
+   "texture": "floor_planks.png",
+   "texWorldSize": 3.5,
+   "plankAxis": "X"
+  }
+ },
+ "fences": {
+  "log": {
+   "radius": 0.18,
+   "spacing": 0.36,
+   "height": 0.95,
+   "heightJitter": 0.08,
+   "radiusJitter": 0.015,
+   "seed": 7,
+   "model": "log_post"
+  },
+  "segments": [
+   {
+    "id": "NW_a",
+    "axis": "X",
+    "at": 0.0,
+    "from": 0.0,
+    "to": 1.0
+   },
+   {
+    "id": "NW_b",
+    "axis": "X",
+    "at": 0.0,
+    "from": 5.9,
+    "to": 8.3
+   },
+   {
+    "id": "SW_a",
+    "axis": "Z",
+    "at": 0.0,
+    "from": 0.0,
+    "to": 2.6
+   },
+   {
+    "id": "SW_b",
+    "axis": "Z",
+    "at": 0.0,
+    "from": 4.9,
+    "to": 7.0
+   },
+   {
+    "id": "SE",
+    "axis": "Z_line",
+    "at": 7.0,
+    "from": 0.0,
+    "to": 8.3
+   },
+   {
+    "id": "NE",
+    "axis": "X_line",
+    "at": 8.3,
+    "from": -6.0,
+    "to": 7.0,
+    "removedAt": 47.72,
+    "removedSpanZ": [
+     2.85,
+     5.75
+    ]
+   }
+  ],
+  "note": "axis 'X' = logs along X at Z=at; axis 'Z' = logs along Z at X=at; 'Z_line'= along X at Z=at; 'X_line' = along Z at X=at. Place a log at every corner; log i at from + i*spacing (inclusive of both ends)."
+ },
+ "objects": [
+  {
+   "id": "counter_main",
+   "model": "counter",
+   "box": {
+    "x": [
+     1.0,
+     5.9
+    ],
+    "z": [
+     -0.1,
+     0.9
+    ]
+   },
+   "height": 0.75,
+   "note": "tabletop 3 planks along X, 0.12 thick, overhang 0.08 on +Z side; recessed base inset 0.12"
+  },
+  {
+   "id": "lantern_1",
+   "model": "lantern",
+   "pos": [
+    1.4,
+    0.75,
+    0.45
+   ],
+   "rotY": 0,
+   "note": "stands on the W end of the counter top"
+  },
+  {
+   "id": "lantern_2",
+   "model": "lantern",
+   "pos": [
+    7.4,
+    0.5,
+    6.2
+   ],
+   "rotY": 0,
+   "pedestal": {
+    "x": [
+     7.15,
+     7.65
+    ],
+    "z": [
+     5.95,
+     6.45
+    ],
+    "height": 0.5
+   }
+  },
+  {
+   "id": "menu_board",
+   "model": "menu_board",
+   "pos": [
+    7.9,
+    0.0,
+    -1.0
+   ],
+   "rotY": -1.5708,
+   "tiltBackDeg": 22,
+   "note": "board plane spans Z (1.2 wide x 1.4 tall), faces -X, leaning back; two legs"
+  },
+  {
+   "id": "crate_N",
+   "model": "crate",
+   "box": {
+    "x": [
+     7.5,
+     8.1
+    ],
+    "z": [
+     0.25,
+     1.1
+    ]
+   },
+   "height": 0.6
+  },
+  {
+   "id": "cash_pad",
+   "model": "cash_tray",
+   "box": {
+    "x": [
+     6.3,
+     7.4
+    ],
+    "z": [
+     0.2,
+     1.75
+    ]
+   },
+   "height": 0.06,
+   "cells": [
+    [
+     6.6,
+     0.6
+    ],
+    [
+     7.12,
+     0.6
+    ],
+    [
+     6.6,
+     1.36
+    ],
+    [
+     7.12,
+     1.36
+    ]
+   ],
+   "note": "2x2 bill columns; cell = column centre (X,Z)"
+  },
+  {
+   "id": "cauldron",
+   "model": "cauldron",
+   "pos": [
+    4.62,
+    0.0,
+    3.73
+   ],
+   "rimRadius": 0.5,
+   "rimHeight": 0.85,
+   "handles": "on the SW (-X) and NE (+X) sides"
+  },
+  {
+   "id": "fire_pit",
+   "model": "fire_pit",
+   "pos": [
+    4.62,
+    0.0,
+    3.73
+   ],
+   "radius": 0.55
+  },
+  {
+   "id": "input_bin",
+   "model": "input_bin",
+   "box": {
+    "x": [
+     4.25,
+     5.25
+    ],
+    "z": [
+     4.2,
+     5.2
+    ]
+   },
+   "height": 0.35,
+   "wall": 0.1
+  },
+  {
+   "id": "trigger_pad",
+   "model": "pad_decal",
+   "pos": [
+    4.88,
+    0.012,
+    2.4
+   ],
+   "size": 0.8,
+   "variant": "trigger"
+  },
+  {
+   "id": "choc_tray",
+   "model": "choc_tray",
+   "box": {
+    "x": [
+     0.55,
+     2.05
+    ],
+    "z": [
+     5.6,
+     6.75
+    ]
+   },
+   "height": 0.15
+  },
+  {
+   "id": "choc_stack_front",
+   "model": "bar",
+   "stackOf": 12,
+   "pos": [
+    1.0,
+    0.15,
+    5.98
+   ],
+   "barStep": 0.1
+  },
+  {
+   "id": "choc_stack_back",
+   "model": "bar",
+   "stackOf": 20,
+   "pos": [
+    1.6,
+    0.15,
+    5.98
+   ],
+   "barStep": 0.1
+  },
+  {
+   "id": "gate_SW",
+   "model": "gate",
+   "pos": [
+    0.0,
+    0.0,
+    3.75
+   ],
+   "width": 2.3,
+   "height": 0.8,
+   "rotY": 1.5708,
+   "note": "two arched panels, each 1.15 wide, closed, posts at Z=2.6 and Z=4.9"
+  },
+  {
+   "id": "drive_thru",
+   "model": "counter",
+   "box": {
+    "x": [
+     7.8,
+     8.65
+    ],
+    "z": [
+     2.9,
+     5.7
+    ]
+   },
+   "height": 0.75,
+   "appearAt": 47.72,
+   "note": "same construction as counter_main, planks along Z"
+  },
+  {
+   "id": "tree_1",
+   "model": "pine",
+   "pos": [
+    7.6,
+    0.0,
+    -3.6
+   ],
+   "scale": 1.0
+  },
+  {
+   "id": "tree_2",
+   "model": "pine",
+   "pos": [
+    6.2,
+    0.0,
+    -5.6
+   ],
+   "scale": 1.1
+  },
+  {
+   "id": "tree_3",
+   "model": "pine",
+   "pos": [
+    9.3,
+    0.0,
+    -6.8
+   ],
+   "scale": 0.95
+  },
+  {
+   "id": "tree_4",
+   "model": "pine",
+   "pos": [
+    4.4,
+    0.0,
+    -7.6
+   ],
+   "scale": 1.05
+  },
+  {
+   "id": "tree_5",
+   "model": "pine",
+   "pos": [
+    -3.5,
+    0.0,
+    9.5
+   ],
+   "scale": 1.0
+  }
+ ],
+ "stones": [
+  {
+   "pos": [
+    -2.0,
+    3.5
+   ],
+   "r": 0.6,
+   "seed": 1
+  },
+  {
+   "pos": [
+    -0.85,
+    3.8
+   ],
+   "r": 0.45,
+   "seed": 2
+  },
+  {
+   "pos": [
+    -0.8,
+    2.45
+   ],
+   "r": 0.25,
+   "seed": 3
+  },
+  {
+   "pos": [
+    -0.35,
+    2.75
+   ],
+   "r": 0.18,
+   "seed": 4
+  },
+  {
+   "pos": [
+    -1.2,
+    4.65
+   ],
+   "r": 0.16,
+   "seed": 5
+  },
+  {
+   "pos": [
+    -3.3,
+    4.0
+   ],
+   "r": 0.65,
+   "seed": 6
+  },
+  {
+   "pos": [
+    -3.1,
+    4.95
+   ],
+   "r": 0.2,
+   "seed": 8
+  },
+  {
+   "pos": [
+    -1.9,
+    5.3
+   ],
+   "r": 0.55,
+   "seed": 9
+  }
+ ],
+ "upgradePads": [
+  {
+   "id": "pad1",
+   "pos": [
+    3.78,
+    2.47
+   ],
+   "size": 0.8,
+   "cost": 20,
+   "icon": "chef"
+  },
+  {
+   "id": "pad2",
+   "pos": [
+    2.69,
+    3.57
+   ],
+   "size": 0.8,
+   "cost": 30,
+   "icon": "conveyor"
+  },
+  {
+   "id": "pad3",
+   "pos": [
+    1.2,
+    4.48
+   ],
+   "size": 0.8,
+   "cost": 30,
+   "icon": "conveyor"
+  },
+  {
+   "id": "pad4",
+   "pos": [
+    6.95,
+    3.7
+   ],
+   "size": 0.9,
+   "cost": 100,
+   "icon": null
+  }
+ ],
+ "belts": {
+  "width": 0.75,
+  "railWidth": 0.1,
+  "railHeight": 0.28,
+  "surfaceY": 0.2,
+  "slatPitch": 0.2,
+  "speed": 5.3,
+  "belt1": {
+   "path": [
+    {
+     "type": "line",
+     "from": [
+      4.05,
+      3.55
+     ],
+     "to": [
+      2.6,
+      3.55
+     ]
+    },
+    {
+     "type": "arc",
+     "center": [
+      2.6,
+      3.0
+     ],
+     "radius": 0.55,
+     "fromDeg": 90,
+     "toDeg": 180
+    },
+    {
+     "type": "line",
+     "from": [
+      2.05,
+      3.0
+     ],
+     "to": [
+      2.05,
+      1.0
+     ]
+    },
+    {
+     "type": "ramp",
+     "from": [
+      2.05,
+      1.0
+     ],
+     "to": [
+      2.05,
+      0.45
+     ],
+     "y0": 0.2,
+     "y1": 0.8
+    }
+   ],
+   "note": "items flow cauldron\u2192counter. arc angle measured in XZ plane: point = center + r*(cos a, sin a) with (X,Z)."
+  },
+  "belt2": {
+   "path": [
+    {
+     "type": "line",
+     "from": [
+      0.9,
+      5.6
+     ],
+     "to": [
+      0.9,
+      5.15
+     ]
+    },
+    {
+     "type": "arc",
+     "center": [
+      1.45,
+      5.15
+     ],
+     "radius": 0.55,
+     "fromDeg": 180,
+     "toDeg": 270
+    },
+    {
+     "type": "line",
+     "from": [
+      1.45,
+      4.6
+     ],
+     "to": [
+      4.25,
+      4.6
+     ]
+    }
+   ],
+   "note": "items flow stacks\u2192bin"
+  }
+ },
+ "standPoints": {
+  "heroStart": [
+   2.41,
+   2.53
+  ],
+  "stacks": [
+   1.3,
+   4.33
+  ],
+  "bin": [
+   4.13,
+   4.28
+  ],
+  "stir": [
+   5.1,
+   2.54
+  ],
+  "chef": [
+   4.95,
+   2.45
+  ],
+  "mugPile": [
+   3.24,
+   3.09
+  ],
+  "cashVacuum": [
+   6.2,
+   2.41
+  ],
+  "note": "informational; hero positions come from hero-track.json"
+ },
+ "mugPiles": {
+  "slots": [
+   [
+    3.85,
+    3.35
+   ],
+   [
+    3.85,
+    3.85
+   ],
+   [
+    3.4,
+    3.35
+   ],
+   [
+    3.4,
+    3.85
+   ]
+  ],
+  "perSlot": 2,
+  "mugStep": 0.42
+ },
+ "counterMugSlots": {
+  "y": 0.75,
+  "z": 0.3,
+  "x": [
+   1.75,
+   2.6,
+   3.45,
+   4.3,
+   5.15
+  ]
+ },
+ "crowd": {
+  "frontRowZ": -0.4,
+  "rowStep": 1.0,
+  "colStep": 0.85,
+  "oddRowShiftX": 0.42,
+  "col0X": 1.75,
+  "cols": [
+   -6,
+   7
+  ],
+  "rows": [
+   0,
+   9
+  ],
+  "servedCols": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "excludeIf": "X > 8.0 (behind NE fence/road)"
+ }
+}
