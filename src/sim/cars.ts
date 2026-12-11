@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import timeline from "../data/timeline.json";
 import type { BuiltModel } from "../assets/modelBuilder";
+import { textureOf, type Assets } from "../assets/loader";
 import { sampleCameraTarget } from "../util/track";
 import { easeOutCubic } from "../util/math";
 
@@ -57,13 +58,14 @@ function specs(): CarSpec[] {
 export type Cars = {
   group: THREE.Group;
   lights: THREE.Group;
-  bubbles: { x: number; y: number; z: number }[];
+  bubbles: { x: number; y: number; z: number; s?: number }[];
   update: (t: number) => void;
 };
 
-export function createCars(proto: BuiltModel): Cars {
+export function createCars(proto: BuiltModel, assets: Assets): Cars {
   const group = new THREE.Group();
   const lights = new THREE.Group();
+  const coneTex = textureOf(assets, "headlight_cone.png");
   const list = specs();
   const nodes = list.map((spec) => {
     const root = proto.root.clone(true);
@@ -76,8 +78,8 @@ export function createCars(proto: BuiltModel): Cars {
       mesh.material = mat;
     });
     group.add(root);
-    const lampL = cone();
-    const lampR = cone();
+    const lampL = cone(coneTex);
+    const lampR = cone(coneTex);
     lights.add(lampL, lampR);
     return { spec, root, lampL, lampR };
   });
@@ -111,21 +113,23 @@ export function createCars(proto: BuiltModel): Cars {
       n.lampL.rotation.y = heading;
       n.lampR.rotation.y = heading;
       if (n.spec.bubbleAt != null && t >= n.spec.bubbleAt && t < 49.5) {
-        bubbles.push({ x, y: 2.1, z });
+        bubbles.push({ x, y: 2.4, z, s: 1.6 });
       }
     }
   };
   return { group, lights, bubbles, update };
 }
 
-function cone() {
-  const geo = new THREE.PlaneGeometry(0.9, 1.15);
+function cone(tex: THREE.Texture | null) {
+  const geo = new THREE.PlaneGeometry(1.8, 2.2);
   const mat = new THREE.MeshBasicMaterial({
+    map: tex ?? undefined,
     color: "#FFE891",
     transparent: true,
-    opacity: 0.35,
+    opacity: 0.55,
     depthWrite: false,
     side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
   });
   const m = new THREE.Mesh(geo, mat);
   m.renderOrder = 3;

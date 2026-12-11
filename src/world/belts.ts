@@ -33,16 +33,19 @@ export function createBelts(assets: Assets): Belts {
 
 function makeBelt(pts: BeltPt[], slat: THREE.Texture | null, rail: THREE.Texture | null) {
   const group = new THREE.Group();
-  const surf = ribbon(pts, 0.55, 0.2, slat, "#8D5F52");
-  const left = ribbon(pts, 0.1, 0.28, rail, "#F6A95B", -0.325);
-  const right = ribbon(pts, 0.1, 0.28, rail, "#F6A95B", 0.325);
-  group.add(surf.mesh, left.mesh, right.mesh);
+  const surf = ribbon(pts, 0.62, 0.2, slat, "#C4844A");
+  const left = ribbon(pts, 0.18, 0.32, rail, "#F6A95B", -0.4);
+  const right = ribbon(pts, 0.18, 0.32, rail, "#F6A95B", 0.4);
+  const skirts = rampSkirts(pts);
+  const len = pts[pts.length - 1]?.s ?? 1;
+  group.add(surf.mesh, left.mesh, right.mesh, ...skirts);
   return {
     group,
     setClip: (sMax: number) => {
       surf.clip(sMax);
       left.clip(sMax);
       right.clip(sMax);
+      for (const m of skirts) m.visible = sMax > len * 0.45;
     },
     scroll: (off: number) => {
       const map = (surf.mesh.material as THREE.MeshLambertMaterial).map;
@@ -95,7 +98,11 @@ function ribbon(pts: BeltPt[], width: number, y: number, tex: THREE.Texture | nu
     map.colorSpace = THREE.SRGBColorSpace;
     map.needsUpdate = true;
   }
-  const mat = new THREE.MeshLambertMaterial({ map: map ?? undefined, color: map ? "#ffffff" : color, side: THREE.DoubleSide });
+  const mat = new THREE.MeshLambertMaterial({
+    map: map ?? undefined,
+    color: map ? (side === 0 ? "#ffffff" : "#F6A95B") : color,
+    side: THREE.DoubleSide,
+  });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
@@ -108,6 +115,39 @@ function ribbon(pts: BeltPt[], width: number, y: number, tex: THREE.Texture | nu
     geo.setDrawRange(0, Math.max(0, last) * 6);
   };
   return { mesh, clip };
+}
+
+function rampSkirts(pts: BeltPt[]) {
+  const meshes: THREE.Mesh[] = [];
+  const mat = new THREE.MeshLambertMaterial({ color: "#F6A95B", side: THREE.DoubleSide });
+  for (const side of [-1, 1]) {
+    const pos: number[] = [];
+    const idx: number[] = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const len = Math.hypot(p.tx, p.tz) || 1;
+      const nx = -p.tz / len;
+      const nz = p.tx / len;
+      const ox = p.x + nx * 0.4 * side;
+      const oz = p.z + nz * 0.4 * side;
+      pos.push(ox, 0, oz, ox, p.y, oz);
+    }
+    for (let i = 0; i < pts.length - 1; i++) {
+      if (pts[i].y < 0.28 && pts[i + 1].y < 0.28) continue;
+      const a = i * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+    if (!idx.length) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    meshes.push(mesh);
+  }
+  return meshes;
 }
 
 export function beltReveal(which: 1 | 2, t: number) {

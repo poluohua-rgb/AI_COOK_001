@@ -1,8 +1,8 @@
 {
  "name": "chef",
- "version": 1,
- "height": 1.86,
- "width": 0.7,
+ "version": 2,
+ "height": 1.63,
+ "width": 0.87,
  "forward": "+Z",
  "textures": {
   "atlas": "chef_atlas.png"
@@ -34,7 +34,7 @@
    },
    "pos": [
     0.0,
-    0.32,
+    0.26,
     0.0
    ],
    "visible": false
@@ -44,19 +44,19 @@
    "parent": "hips",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.11,
-    "rBottom": 0.11,
-    "h": 0.28,
+    "rTop": 0.1,
+    "rBottom": 0.095,
+    "h": 0.2,
     "seg": 10
    },
    "pos": [
-    -0.13,
+    -0.12,
     0.0,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.14,
+    -0.1,
     0.0
    ],
    "mat": "cloth",
@@ -74,14 +74,14 @@
    "parent": "legL",
    "prim": "roundBox",
    "args": {
-    "w": 0.18,
+    "w": 0.17,
     "h": 0.1,
-    "d": 0.28,
+    "d": 0.26,
     "r": 0.04
    },
    "pos": [
     0.0,
-    -0.27,
+    -0.21,
     0.04
    ],
    "mat": "cloth",
@@ -99,19 +99,19 @@
    "parent": "hips",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.11,
-    "rBottom": 0.11,
-    "h": 0.28,
+    "rTop": 0.1,
+    "rBottom": 0.095,
+    "h": 0.2,
     "seg": 10
    },
    "pos": [
-    0.13,
+    0.12,
     0.0,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.14,
+    -0.1,
     0.0
    ],
    "mat": "cloth",
@@ -129,14 +129,14 @@
    "parent": "legR",
    "prim": "roundBox",
    "args": {
-    "w": 0.18,
+    "w": 0.17,
     "h": 0.1,
-    "d": 0.28,
+    "d": 0.26,
     "r": 0.04
    },
    "pos": [
     0.0,
-    -0.27,
+    -0.21,
     0.04
    ],
    "mat": "cloth",
@@ -152,21 +152,59 @@
   {
    "id": "torso",
    "parent": "hips",
-   "prim": "cylinder",
+   "prim": "lathe",
    "args": {
-    "rTop": 0.27,
-    "rBottom": 0.31,
-    "h": 0.66,
+    "points": [
+     [
+      0.27,
+      -0.04
+     ],
+     [
+      0.305,
+      0.03
+     ],
+     [
+      0.325,
+      0.11
+     ],
+     [
+      0.33,
+      0.2
+     ],
+     [
+      0.325,
+      0.29
+     ],
+     [
+      0.31,
+      0.38
+     ],
+     [
+      0.285,
+      0.46
+     ],
+     [
+      0.245,
+      0.53
+     ],
+     [
+      0.19,
+      0.58
+     ],
+     [
+      0.11,
+      0.615
+     ],
+     [
+      0.0,
+      0.625
+     ]
+    ],
     "seg": 16
    },
    "pos": [
     0.0,
     0.0,
-    0.0
-   ],
-   "pivot": [
-    0.0,
-    0.33,
     0.0
    ],
    "mat": "cloth",
@@ -176,12 +214,6 @@
      0,
      256,
      256
-    ],
-    "cap": [
-     256,
-     384,
-     128,
-     128
     ]
    }
   },
@@ -190,16 +222,16 @@
    "parent": "torso",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.315,
+    "rTop": 0.335,
     "rBottom": 0.315,
-    "h": 0.4,
+    "h": 0.3,
     "seg": 10,
     "open": true,
     "arc": 120
    },
    "pos": [
     0.0,
-    0.2,
+    0.11,
     0.0
    ],
    "mat": "cloth",
@@ -217,13 +249,13 @@
    "parent": "torso",
    "prim": "sphere",
    "args": {
-    "r": 0.22,
+    "r": 0.21,
     "wSeg": 16,
     "hSeg": 12
    },
    "pos": [
     0.0,
-    0.88,
+    0.8,
     0.0
    ],
    "mat": "skin",
@@ -241,14 +273,14 @@
    "parent": "head",
    "prim": "capsule",
    "args": {
-    "r": 0.035,
-    "len": 0.16,
+    "r": 0.04,
+    "len": 0.15,
     "seg": 8
    },
    "pos": [
     0.0,
     -0.05,
-    0.2
+    0.19
    ],
    "rot": [
     0.0,
@@ -262,14 +294,14 @@
    "parent": "head",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.2,
-    "rBottom": 0.2,
-    "h": 0.12,
+    "rTop": 0.245,
+    "rBottom": 0.215,
+    "h": 0.3,
     "seg": 16
    },
    "pos": [
     0.0,
-    0.2,
+    0.26,
     0.0
    ],
    "mat": "cloth",
@@ -287,18 +319,18 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.25,
+    "r": 0.27,
     "wSeg": 16,
     "hSeg": 10
    },
    "pos": [
     0.0,
-    0.45,
+    0.42,
     0.0
    ],
    "scale": [
     1.0,
-    0.85,
+    0.55,
     1.0
    ],
    "mat": "cloth",
@@ -316,19 +348,24 @@
    "parent": "torso",
    "prim": "capsule",
    "args": {
-    "r": 0.09,
-    "len": 0.32,
+    "r": 0.095,
+    "len": 0.22,
     "seg": 8
    },
    "pos": [
-    -0.26,
-    0.58,
+    -0.3,
+    0.43,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.2,
+    -0.16,
     0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -8.0
    ],
    "mat": "cloth",
    "uv": {
@@ -345,13 +382,13 @@
    "parent": "armL",
    "prim": "sphere",
    "args": {
-    "r": 0.08,
+    "r": 0.075,
     "wSeg": 10,
     "hSeg": 8
    },
    "pos": [
     0.0,
-    -0.42,
+    -0.37,
     0.0
    ],
    "mat": "skin",
@@ -369,19 +406,24 @@
    "parent": "torso",
    "prim": "capsule",
    "args": {
-    "r": 0.09,
-    "len": 0.32,
+    "r": 0.095,
+    "len": 0.22,
     "seg": 8
    },
    "pos": [
-    0.26,
-    0.58,
+    0.3,
+    0.43,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.2,
+    -0.16,
     0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    8.0
    ],
    "mat": "cloth",
    "uv": {
@@ -398,13 +440,13 @@
    "parent": "armR",
    "prim": "sphere",
    "args": {
-    "r": 0.08,
+    "r": 0.075,
     "wSeg": 10,
     "hSeg": 8
    },
    "pos": [
     0.0,
-    -0.42,
+    -0.37,
     0.0
    ],
    "mat": "skin",
@@ -424,23 +466,23 @@
    "args": {
     "rTop": 0.025,
     "rBottom": 0.025,
-    "h": 0.75,
+    "h": 0.6,
     "seg": 8
    },
    "pos": [
     0.0,
-    -0.42,
+    -0.37,
     0.02
    ],
    "pivot": [
     0.0,
-    -0.27,
+    -0.2,
     0.0
    ],
    "rot": [
-    -50.0,
+    -60.0,
     0.0,
-    0.0
+    -8.0
    ],
    "mat": "wood"
   },
@@ -449,13 +491,13 @@
    "parent": "spoon",
    "prim": "sphere",
    "args": {
-    "r": 0.07,
+    "r": 0.065,
     "wSeg": 10,
     "hSeg": 6
    },
    "pos": [
     0.0,
-    -0.63,
+    -0.5,
     0.0
    ],
    "scale": [
@@ -471,23 +513,23 @@
    "parent": "armR",
    "pos": [
     0,
-    -0.42,
+    -0.37,
     0.02
    ]
   }
  },
- "notes": "apron uses cylinder arg arc = 120 (degrees, centred on +Z). The spoon joint sits at the right hand with a rest pitch of -50 deg and is always visible.",
+ "notes": "Round 2: torso is a closed lathe barrel; arms rest splayed 8 deg (rest rot z). apron uses cylinder arg arc = 120 (degrees, centred on +Z). The spoon joint sits at the right hand with a rest pitch of -50 deg and is always visible.",
  "bounds": {
   "min": [
-   -0.35,
-   -0.0,
-   -0.31
+   -0.433,
+   0.0,
+   -0.33
   ],
   "max": [
-   0.35,
-   1.862,
-   0.555
+   0.433,
+   1.629,
+   0.492
   ]
  },
- "vertexEstimate": 1655
+ "vertexEstimate": 1742
 }

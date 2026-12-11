@@ -94,6 +94,9 @@ export function createStations(assets: Assets): Stations {
       const scale = padScale(vis, t);
       pad.root.visible = scale > 0.001;
       pad.root.scale.setScalar(scale);
+      const spending = timeline.cash.spends.some((s) => s.pad === pad.id && t >= s.t0 && t < s.t1);
+      const brackets = pad.root.children[1] as THREE.Mesh;
+      (brackets.material as THREE.MeshBasicMaterial).color.set(spending ? "#5CE638" : "#ffffff");
       const n = padNumber(pad.id, spec.cost, t);
       if (n !== pad.shown) {
         pad.shown = n;
@@ -158,24 +161,28 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   const text = String(Math.max(0, value));
   const dw = 48;
   const dh = 64;
-  const scale = cost >= 100 ? 0.7 : 0.55;
+  const scale = (cost >= 100 ? 0.7 : 0.55) * 2.6;
   const gw = dw * scale;
   const gh = dh * scale;
   const rowW = text.length * gw;
-  const cashW = 36;
-  const row = rowW + (value > 0 ? cashW + 6 : 0);
-  let x = (S - row) / 2;
-  const y = 150;
+  const cashW = 36 * (scale / 0.55);
+  const row = rowW + (value > 0 ? cashW + 8 : 0);
+  const fit = row > 236 ? 236 / row : 1;
+  const gw2 = gw * fit;
+  const gh2 = gh * fit;
+  const cashW2 = cashW * fit;
+  let x = (S - row * fit) / 2;
+  const y = S - gh2 - 16;
   if (value > 0 && cash?.image) {
-    g.drawImage(cash.image as CanvasImageSource, x, y + 8, cashW, cashW);
-    x += cashW + 6;
+    g.drawImage(cash.image as CanvasImageSource, x, y + gh2 * 0.15, cashW2, cashW2);
+    x += cashW2 + 8 * fit;
   }
   const dimg = digits?.image as CanvasImageSource | undefined;
   if (dimg) {
     for (const ch of text) {
       const d = ch.charCodeAt(0) - 48;
-      if (d >= 0 && d <= 9) g.drawImage(dimg, d * 48, 0, 48, 64, x, y, gw, gh);
-      x += gw;
+      if (d >= 0 && d <= 9) g.drawImage(dimg, d * 48, 0, 48, 64, x, y, gw2, gh2);
+      x += gw2;
     }
   } else {
     g.fillStyle = "#3A2018";

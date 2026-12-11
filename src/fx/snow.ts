@@ -1,21 +1,25 @@
 import * as THREE from "three";
+import { textureOf, type Assets } from "../assets/loader";
 import { hash01 } from "../util/rng";
 
 const N = 60;
 
-export function createSnow() {
+export function createSnow(assets: Assets) {
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(N * 3);
   const col = new Float32Array(N * 3);
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const flake = textureOf(assets, "snowflake.png");
   const mat = new THREE.PointsMaterial({
-    size: 2.4,
+    map: flake ?? undefined,
+    size: 1.7,
     vertexColors: true,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.62,
     depthWrite: false,
     sizeAttenuation: false,
+    alphaTest: 0.05,
   });
   const points = new THREE.Points(geo, mat);
   points.frustumCulled = false;

@@ -27,13 +27,13 @@ export function applyLocomotion(
   if (moving) {
     const s = Math.sin(phase * Math.PI * 2);
     const bob = Math.abs(Math.sin(phase * Math.PI * 2)) * 0.06;
-    poseJoint(model, "legL", s * 35 * DEG, 0, 0);
-    poseJoint(model, "legR", -s * 35 * DEG, 0, 0);
+    poseJoint(model, "legL", s * 42 * DEG, 0, 0);
+    poseJoint(model, "legR", -s * 42 * DEG, 0, 0);
     if (!carrying) {
-      poseJoint(model, "armL", -s * 40 * DEG, 8 * DEG, 0);
-      poseJoint(model, "armR", s * 40 * DEG, -8 * DEG, 0);
+      poseJoint(model, "armL", -s * 48 * DEG, 10 * DEG, 0);
+      poseJoint(model, "armR", s * 48 * DEG, -10 * DEG, 0);
     }
-    poseJoint(model, "hips", 0, 0, s * 5 * DEG);
+    poseJoint(model, "hips", 0, 0, s * 8 * DEG);
     const lean = Math.min(8, speed * 2.5) * DEG;
     poseJoint(model, "torso", lean, 0, 0);
     return bob;
@@ -47,12 +47,13 @@ export function applyLocomotion(
 }
 
 export function applyCarryArms(model: BuiltModel, kind: "bars" | "mugs" | "cash") {
+  if (kind === "cash") return;
   if (kind === "mugs") {
-    poseJoint(model, "armL", -60 * DEG, 35 * DEG, 0);
-    poseJoint(model, "armR", -60 * DEG, -35 * DEG, 0);
+    poseJoint(model, "armL", -55 * DEG, 40 * DEG, 0);
+    poseJoint(model, "armR", -55 * DEG, -40 * DEG, 0);
   } else {
-    poseJoint(model, "armL", -75 * DEG, 12 * DEG, 0);
-    poseJoint(model, "armR", -75 * DEG, -12 * DEG, 0);
+    poseJoint(model, "armL", -70 * DEG, 18 * DEG, 0);
+    poseJoint(model, "armR", -70 * DEG, -18 * DEG, 0);
   }
 }
 

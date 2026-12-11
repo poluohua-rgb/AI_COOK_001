@@ -81,8 +81,8 @@ export async function createSceneApp(canvas: HTMLCanvasElement, opts: { debug: b
     const hero = createHero(heroModel);
     const chef = createChef(chefModel);
     const carProto = buildNamed(assets, "car");
-    const cars = carProto ? createCars(carProto) : null;
-    const snow = createSnow();
+    const cars = carProto ? createCars(carProto, assets) : null;
+    const snow = createSnow(assets);
     const beams = createBeams(assets);
     const glows = createGlows(assets);
     const fire = createFire(assets);

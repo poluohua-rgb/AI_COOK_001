@@ -36,14 +36,14 @@ export function createChef(model: BuiltModel) {
     const [fx, fz] = timeline.chef.faceToward;
     const heading = t >= wz0 ? Math.atan2(fx - dx, fz - dz) : Math.atan2(dx - sx, dz - sz);
     if (chefStirring(t)) {
-      const twist = Math.sin(t * 2.5 * Math.PI * 2) * 6 * DEG;
-      poseJoint(model, "torso", 15 * DEG, twist, 0);
-      poseJoint(model, "armR", -80 * DEG, -8 * DEG, 0);
-      poseJoint(model, "armL", -40 * DEG, 18 * DEG, 0);
+      const w = t * 2.5 * Math.PI * 2;
+      poseJoint(model, "torso", 26 * DEG, Math.sin(w) * 8 * DEG, 0);
+      poseJoint(model, "armR", -120 * DEG, Math.sin(w) * 20 * DEG, 0);
+      poseJoint(model, "armL", -48 * DEG, 14 * DEG, 0);
       const spoon = model.joints.get("spoon");
       const rest = model.restRot.get("spoon");
       if (spoon && rest) {
-        spoon.rotation.set(rest.x + Math.sin(t * 2.5 * Math.PI * 2) * 0.35, rest.y, rest.z);
+        spoon.rotation.set(rest.x + Math.sin(w) * 0.5, rest.y, rest.z + Math.cos(w) * 0.4);
       }
     }
     root.position.set(x, bob, z);

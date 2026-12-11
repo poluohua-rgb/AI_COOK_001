@@ -46,7 +46,7 @@ export async function createOutro() {
     }
 
     const feet = heroPos(t);
-    trench(g, feet.x, feet.y - 105);
+    if (t >= 49.88) trench(g, feet.x, feet.y - 105);
     if (t >= 50.33 && earth) {
       const u = clamp((t - 50.33) / 0.27, 0, 1);
       const e = easeOutCubic(u);
@@ -59,40 +59,52 @@ export async function createOutro() {
       g.ellipse(cx, cy, Math.max(1, ow / 2), Math.max(1, oh / 2), 0, 0, Math.PI * 2);
       g.clip();
       g.drawImage(earth, cx - ow / 2, cy - oh / 2, ow, oh);
+      const grd = g.createRadialGradient(cx, cy, Math.min(ow, oh) * 0.22, cx, cy, Math.max(ow, oh) * 0.5);
+      grd.addColorStop(0, "rgba(0,0,0,1)");
+      grd.addColorStop(0.7, "rgba(0,0,0,0.75)");
+      grd.addColorStop(1, "rgba(0,0,0,0)");
+      g.globalCompositeOperation = "destination-in";
+      g.fillStyle = grd;
+      g.fillRect(cx - ow, cy - oh, ow * 2, oh * 2);
       g.restore();
-      g.strokeStyle = "rgba(255,255,255,0.9)";
-      g.lineWidth = 6;
-      g.beginPath();
-      g.ellipse(cx, cy, Math.max(1, ow / 2), Math.max(1, oh / 2), 0, 0, Math.PI * 2);
-      g.stroke();
-      g.strokeStyle = "rgba(184,138,122,0.85)";
-      g.lineWidth = 4;
-      g.stroke();
     }
     const walking = t < 50.33;
     const bob = walking ? 0 : Math.sin((t - 50.33) * 1.2 * Math.PI * 2);
     const cell = walking ? Math.floor(t * 8) % 2 : bob < 0 ? 3 : 2;
     const bx = feet.x - 14;
     const by = feet.y - 32 - 105;
-    if (hero) {
+    if (t >= 49.88 && hero) {
       const cw = hero.width / 4;
       g.drawImage(hero, cell * cw, 0, cw, hero.height, bx, by, 28, 32);
+      const fx = bx + 25.8;
+      const fy = by + 4.6;
+      const flick = 0.75 + 0.25 * Math.sin(t * 10 * Math.PI * 2);
+      const glow = g.createRadialGradient(fx, fy + 4, 1, fx, fy + 4, 16);
+      glow.addColorStop(0, `rgba(255,210,120,${0.55 * flick})`);
+      glow.addColorStop(0.45, `rgba(255,140,40,${0.22 * flick})`);
+      glow.addColorStop(1, "rgba(255,120,30,0)");
+      g.fillStyle = glow;
+      g.fillRect(fx - 18, fy - 10, 36, 36);
     }
-    const fx = bx + 25.8;
-    const fy = by + 4.6;
-    const flick = 0.75 + 0.25 * Math.sin(t * 10 * Math.PI * 2);
-    g.fillStyle = `rgba(255,160,60,${0.35 * flick})`;
-    g.beginPath();
-    g.arc(fx, fy + 4, 14, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#FF9A3A";
-    g.fillRect(fx - 5, fy, 10, 10);
-    g.fillStyle = "#FFE891";
-    g.fillRect(fx - 3, fy + 2, 6, 8);
 
     lg.clearRect(0, 0, W, H);
     paintWord(lg, whiteout, layout.whiteout, t, 50.4);
     paintWord(lg, survival, layout.survival, t, 50.48);
+    if (t >= 50.62 && t <= 50.95) {
+      const boxes = layout.survival.boxes;
+      let tall = boxes[0];
+      for (const b of boxes) if (b[3] - b[1] > tall[3] - tall[1]) tall = b;
+      const u = 1 - Math.abs(t - 50.78) / 0.16;
+      if (u > 0 && tall) {
+        const cx = (tall[0] + tall[2]) / 2;
+        const cy = (tall[1] + tall[3]) / 2 - 105;
+        const flash = g.createRadialGradient(cx, cy, 2, cx, cy, 34);
+        flash.addColorStop(0, `rgba(255,244,170,${0.5 * u})`);
+        flash.addColorStop(1, "rgba(255,244,170,0)");
+        g.fillStyle = flash;
+        g.fillRect(cx - 40, cy - 48, 80, 96);
+      }
+    }
     if (t >= 50.97 && t <= 51.27) {
       const u = (t - 50.97) / 0.3;
       const x = 140 + (345 - 140) * u;
@@ -143,16 +155,17 @@ function heroPos(t: number) {
 }
 
 function trench(g: CanvasRenderingContext2D, x: number, y: number) {
-  g.strokeStyle = "#A2AFCA";
-  g.lineWidth = 18;
+  g.save();
   g.lineCap = "round";
+  g.shadowColor = "rgba(150,170,200,0.45)";
+  g.shadowBlur = 16;
+  g.strokeStyle = "rgba(162,175,202,0.22)";
+  g.lineWidth = 42;
   g.beginPath();
   g.moveTo(-20, 352 - 105);
   g.lineTo(x, y);
   g.stroke();
-  g.strokeStyle = "#8E9BB8";
-  g.lineWidth = 4;
-  g.stroke();
+  g.restore();
 }
 
 function paintWord(
@@ -167,8 +180,8 @@ function paintWord(
   word.boxes.forEach((box, k) => {
     const start = t0 + 0.02 * k;
     if (t < start) return;
-    const u = clamp((t - start) / 0.18, 0, 1);
-    const sc = 2.2 + (1 - 2.2) * easeOutBack(Math.min(1, u));
+    const u = clamp((t - start) / 0.32, 0, 1);
+    const sc = 2.6 + (1 - 2.6) * easeOutBack(Math.min(1, u));
     const x0 = box[0];
     const y0 = box[1] - 105;
     const bw = box[2] - box[0];

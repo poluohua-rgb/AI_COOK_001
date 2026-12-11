@@ -36,7 +36,7 @@ export type Rec = {
 };
 
 const END = 49.5;
-const POT: V3 = [4.62, 0.85, 3.73];
+const POT: V3 = [4.62, 0.22, 3.73];
 const BIN_XZ: [number, number][] = [
   [4.55, 4.5],
   [4.95, 4.5],
@@ -522,7 +522,8 @@ export function buildLedger(): Ledger {
       const tFirst = w.cashLaunch[0];
       for (let i = 0; i < n; i++) {
         const u = n === 1 ? 0 : i / (n - 1);
-        const tL = tFirst + (tLast - tFirst) * u;
+        // Wave 1 leaves several customers at once so a dozen bills share the air.
+        const tL = wi === 0 ? tFirst + (i % 5) * 0.03 : tFirst + (tLast - tFirst) * u;
         bills.push({
           col: i % 4,
           layer: base + Math.floor(i / 4),
@@ -530,7 +531,7 @@ export function buildLedger(): Ledger {
           src: w.cols[i % w.cols.length],
         });
         flight("bill", "flight", tL, tL + flightT, { k: "w", p: crowd(w.cols[i % w.cols.length]) }, { k: "w", p: pileW(i % 4, base + Math.floor(i / 4)) }, timeline.cash.arcHeight, 2, {
-          trail: false,
+          trail: true,
         });
       }
       base += w.layers;

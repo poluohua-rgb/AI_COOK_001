@@ -22,14 +22,34 @@ function beltPts(belt: 1 | 2): BeltPt[] {
   return belt === 1 ? BELT1 : BELT2;
 }
 
-export function resolveAnchor(a: Anchor, t: number, hero: HeroSample): V3 {
+const SOCKET = {
+  carry: [0, 0.38, 0.62] as [number, number, number],
+  back: [0, 0.42, -0.45] as [number, number, number],
+  handL: [-0.45, 0.32, 0.4] as [number, number, number],
+  handR: [0.45, 0.32, 0.4] as [number, number, number],
+};
+
+export function resolveAnchor(a: Anchor, t: number, hero: HeroSample, kind?: string): V3 {
   if (a.k === "w") return a.p;
   if (a.k === "carry") {
-    const y = 0.95 + (a.i + 0.5) * a.pitch;
-    return heroLocalToWorld(hero, [0, y, 0.42], true);
+    if (kind === "bill") {
+      const s = SOCKET.back;
+      const y = s[1] + (a.i + 0.5) * a.pitch;
+      const leaned = { ...hero, lean: hero.lean - 0.12 };
+      return heroLocalToWorld(leaned, [s[0], y, s[2]], true, s);
+    }
+    if (kind === "mug") {
+      const s = a.i % 2 === 0 ? SOCKET.handL : SOCKET.handR;
+      const lvl = (a.i / 2) | 0;
+      return heroLocalToWorld(hero, [s[0], s[1] + lvl * a.pitch, s[2]], false);
+    }
+    const s = SOCKET.carry;
+    const y = s[1] + (a.i + 0.5) * a.pitch;
+    return heroLocalToWorld(hero, [s[0], y, s[2]], true, s);
   }
   if (a.k === "hand") {
-    return heroLocalToWorld(hero, [0.42 * a.side, 0.85 + a.lvl * 0.22, 0.3], false);
+    const s = a.side < 0 ? SOCKET.handL : SOCKET.handR;
+    return heroLocalToWorld(hero, [s[0], s[1] + a.lvl * 0.2, s[2]], false);
   }
   if (a.k === "ride") {
     const s = a.s0 + BELT_SPEED * (t - a.t0);
@@ -60,8 +80,8 @@ export function recPosition(rec: Rec, t: number): { p: V3; tangent: { x: number;
     const u = clamp((t - rec.t0) / dur, 0, 1);
     const s = easeInOutSine(u);
     const hero0 = sampleHero(Math.min(rec.t0, 49.466));
-    const from = resolveAnchor(rec.from, rec.t0, hero0);
-    const to = resolveAnchor(rec.to, t, heroNow);
+    const from = resolveAnchor(rec.from, rec.t0, hero0, rec.kind);
+    const to = resolveAnchor(rec.to, t, heroNow, rec.kind);
     return { p: parabola(from, to, rec.arc, s), tangent: null };
   }
   const a = rec.anchor;
@@ -76,7 +96,7 @@ export function recPosition(rec: Rec, t: number): { p: V3; tangent: { x: number;
     const lift = a.k === "ride" ? a.lift : 0.05;
     return { p: [sp.x, sp.y + lift, sp.z], tangent: { x: sp.tx, z: sp.tz } };
   }
-  return { p: resolveAnchor(a, t, heroNow), tangent: null };
+  return { p: resolveAnchor(a, t, heroNow, rec.kind), tangent: null };
 }
 
 export function active(rec: Rec, t: number) {

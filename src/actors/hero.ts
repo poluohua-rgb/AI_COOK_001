@@ -12,18 +12,19 @@ export function createHero(model: BuiltModel) {
     const h = sampleHero(t);
     const carry = carryKind(t);
     const action = heroAction(t);
-    const bob = applyLocomotion(model, h.dist / 1.3, h.moving && action == null, h.v, carry != null, t);
-    if (carry && action !== "stir") applyCarryArms(model, carry);
+    const armsFull = carry === "bars" || carry === "mugs";
+    const bob = applyLocomotion(model, h.dist / 1.3, h.moving && action == null, h.v, armsFull, t);
+    if (armsFull && action !== "stir") applyCarryArms(model, carry);
     setSpoonVisible(model, action === "stir");
     if (action === "stir") {
-      const twist = Math.sin(t * 2.5 * Math.PI * 2) * 6 * DEG;
-      poseJoint(model, "torso", 15 * DEG, twist, 0);
-      poseJoint(model, "armR", -80 * DEG, -10 * DEG, 0);
-      poseJoint(model, "armL", -40 * DEG, 20 * DEG, 0);
+      const w = t * 2.5 * Math.PI * 2;
+      poseJoint(model, "torso", 28 * DEG, Math.sin(w) * 8 * DEG, 0);
+      poseJoint(model, "armR", -125 * DEG, Math.sin(w) * 22 * DEG, 0);
+      poseJoint(model, "armL", -50 * DEG, 16 * DEG, 0);
       const spoon = model.joints.get("spoon");
       const rest = model.restRot.get("spoon");
       if (spoon && rest) {
-        spoon.rotation.set(rest.x + Math.sin(t * 2.5 * Math.PI * 2) * 0.4, rest.y, rest.z + Math.cos(t * 2.5 * Math.PI * 2) * 0.35);
+        spoon.rotation.set(rest.x + Math.sin(w) * 0.55, rest.y, rest.z + Math.cos(w) * 0.5);
       }
     } else if (action === "toss") {
       const flick = tossFlick(t);
@@ -31,7 +32,7 @@ export function createHero(model: BuiltModel) {
       poseJoint(model, "armR", flick.right * DEG, -20 * DEG, 0);
     }
     root.position.set(h.x, bob, h.z);
-    root.rotation.y = h.heading;
+    root.rotation.y = action === "stir" ? Math.atan2(4.62 - h.x, 3.73 - h.z) : h.heading;
   };
   return { root, update };
 }

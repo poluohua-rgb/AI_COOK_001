@@ -23,11 +23,11 @@ export const CAM_OFFSET = 20;
  * the lit floor stays in the #DC9E74–#F5BB92 band.
  */
 export const LIGHT = {
-  hemiIntensity: 3.0,
-  hemiSky: 0xccd9f0,
-  hemiGround: 0xb08a70,
-  dirIntensity: 1.45,
-  dirColor: 0xfff1e0,
+  hemiIntensity: 2.7,
+  hemiSky: 0xffe6c8,
+  hemiGround: 0xf2c094,
+  dirIntensity: 1.35,
+  dirColor: 0xfff1d8,
   shadowMap: 2048,
   shadowExtent: 11,
 };

@@ -261,8 +261,9 @@ function blob(png) {
     const r = png.data[i * 4];
     const g = png.data[i * 4 + 1];
     const b = png.data[i * 4 + 2];
+    const y = (i / w) | 0;
     const { hh, s, v } = hsv(r, g, b);
-    if (hh >= 175 && hh <= 200 && s > 0.45 && v > 0.55) mask[i] = 1;
+    if (y > 80 && y < 420 && hh >= 165 && hh <= 205 && s > 0.32 && v > 0.5) mask[i] = 1;
   }
   const seen = new Uint8Array(w * h);
   let best = null;
@@ -271,24 +272,29 @@ function blob(png) {
     if (!mask[i] || seen[i]) continue;
     stack.push(i);
     seen[i] = 1;
-    let n = 0;
-    let sx = 0;
-    let sy = 0;
+    const pixels = [];
     while (stack.length) {
       const p = stack.pop();
-      n++;
       const x = p % w;
       const y = (p / w) | 0;
-      sx += x;
-      sy += y;
+      pixels.push({ x, y });
       if (x > 0 && mask[p - 1] && !seen[p - 1]) { seen[p - 1] = 1; stack.push(p - 1); }
       if (x + 1 < w && mask[p + 1] && !seen[p + 1]) { seen[p + 1] = 1; stack.push(p + 1); }
       if (y > 0 && mask[p - w] && !seen[p - w]) { seen[p - w] = 1; stack.push(p - w); }
       if (y + 1 < h && mask[p + w] && !seen[p + w]) { seen[p + w] = 1; stack.push(p + w); }
     }
-    if (!best || n > best.n) best = { n, x: sx / n, y: sy / n };
+    if (pixels.length < 25) continue;
+    let top = pixels[0].y;
+    for (const p of pixels) if (p.y < top) top = p.y;
+    if (!best || top < best.top) best = { n: pixels.length, pixels, top };
   }
-  return best;
+  if (!best) return null;
+  let minY = best.pixels[0].y;
+  for (const p of best.pixels) if (p.y < minY) minY = p.y;
+  const crown = best.pixels.filter((p) => p.y <= minY + 4);
+  let sx = 0;
+  for (const p of crown) sx += p.x;
+  return { n: best.n, x: sx / crown.length, y: minY };
 }
 
 function hsv(r, g, b) {

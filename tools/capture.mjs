@@ -66,6 +66,18 @@ async function runJob(browser, url, slice, job) {
 }
 
 async function collectTimes(mode) {
+  if (mode.startsWith("probe:")) {
+    return mode
+      .slice(6)
+      .split(",")
+      .map((s) => Number(s))
+      .filter((t) => Number.isFinite(t))
+      .map((t) => ({
+        name: t.toFixed(2),
+        t,
+        file: resolve(root, "captures/probe", `${t.toFixed(2)}.png`),
+      }));
+  }
   if (mode === "all") {
     const out = [];
     for (let i = 0; i < 1605; i++) {

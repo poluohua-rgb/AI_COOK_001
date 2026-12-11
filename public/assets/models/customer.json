@@ -1,8 +1,8 @@
 {
  "name": "customer",
- "version": 1,
- "height": 1.26,
- "width": 0.93,
+ "version": 2,
+ "height": 1.04,
+ "width": 1.06,
  "forward": "+Z",
  "textures": {
   "atlas": "customer_atlas.png"
@@ -22,9 +22,9 @@
    "id": "body",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.3,
-    "rBottom": 0.36,
-    "h": 0.48,
+    "rTop": 0.33,
+    "rBottom": 0.4,
+    "h": 0.36,
     "seg": 14
    },
    "pos": [
@@ -34,7 +34,7 @@
    ],
    "pivot": [
     0.0,
-    0.32,
+    0.26,
     0.0
    ],
    "mat": "cloth",
@@ -59,13 +59,13 @@
    "parent": "body",
    "prim": "torus",
    "args": {
-    "R": 0.35,
+    "R": 0.39,
     "r": 0.05,
     "seg": 14
    },
    "pos": [
     0.0,
-    0.08,
+    0.1,
     0.0
    ],
    "rot": [
@@ -95,7 +95,7 @@
    },
    "pos": [
     0.0,
-    0.8,
+    0.6,
     0.0
    ],
    "rot": [
@@ -119,15 +119,20 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.31,
+    "r": 0.315,
     "wSeg": 16,
     "hSeg": 6,
     "thetaLen": 1.5708
    },
    "pos": [
     0.0,
-    0.06,
+    0.13,
     0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
    ],
    "mat": "cloth",
    "uv": {
@@ -145,13 +150,13 @@
    "parent": "head",
    "prim": "torus",
    "args": {
-    "R": 0.31,
-    "r": 0.07,
+    "R": 0.3,
+    "r": 0.075,
     "seg": 16
    },
    "pos": [
     0.0,
-    0.07,
+    0.13,
     0.0
    ],
    "rot": [
@@ -171,18 +176,23 @@
    "instanced": true
   },
   {
-   "id": "pompom",
+   "id": "beard",
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.09,
-    "wSeg": 8,
-    "hSeg": 6
+    "r": 0.2,
+    "wSeg": 12,
+    "hSeg": 8
    },
    "pos": [
     0.0,
-    0.37,
-    0.0
+    -0.2,
+    0.12
+   ],
+   "scale": [
+    1.4,
+    1.05,
+    0.85
    ],
    "mat": "cloth",
    "uv": {
@@ -199,13 +209,13 @@
    "id": "bootL",
    "prim": "sphere",
    "args": {
-    "r": 0.09,
+    "r": 0.095,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
-    -0.14,
-    0.06,
+    -0.16,
+    0.065,
     0.05
    ],
    "scale": [
@@ -229,19 +239,19 @@
    "parent": "head",
    "prim": "capsule",
    "args": {
-    "r": 0.04,
-    "len": 0.14,
+    "r": 0.046,
+    "len": 0.11,
     "seg": 6
    },
    "pos": [
-    -0.07,
+    -0.08,
     -0.06,
     0.28
    ],
    "rot": [
     0.0,
     0.0,
-    70.0
+    72.0
    ],
    "mat": "cloth",
    "uv": {
@@ -259,14 +269,14 @@
    "parent": "body",
    "prim": "sphere",
    "args": {
-    "r": 0.1,
+    "r": 0.11,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
-    -0.38,
-    0.3,
-    0.02
+    -0.43,
+    0.27,
+    0.03
    ],
    "scale": [
     0.9,
@@ -288,13 +298,13 @@
    "id": "bootR",
    "prim": "sphere",
    "args": {
-    "r": 0.09,
+    "r": 0.095,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
-    0.14,
-    0.06,
+    0.16,
+    0.065,
     0.05
    ],
    "scale": [
@@ -318,19 +328,19 @@
    "parent": "head",
    "prim": "capsule",
    "args": {
-    "r": 0.04,
-    "len": 0.14,
+    "r": 0.046,
+    "len": 0.11,
     "seg": 6
    },
    "pos": [
-    0.07,
+    0.08,
     -0.06,
     0.28
    ],
    "rot": [
     0.0,
     0.0,
-    -70.0
+    -72.0
    ],
    "mat": "cloth",
    "uv": {
@@ -348,14 +358,14 @@
    "parent": "body",
    "prim": "sphere",
    "args": {
-    "r": 0.1,
+    "r": 0.11,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
-    0.38,
-    0.3,
-    0.02
+    0.43,
+    0.27,
+    0.03
    ],
    "scale": [
     0.9,
@@ -378,22 +388,23 @@
   "bubble": {
    "pos": [
     0,
-    1.75,
+    1.5,
     0
    ]
   }
  },
+ "notes": "Round 2: no pompom; the beard sphere (white fur) frames the face from below.",
  "bounds": {
   "min": [
-   -0.47,
-   -0.003,
-   -0.4
+   -0.529,
+   -0.001,
+   -0.44
   ],
   "max": [
-   0.47,
-   1.254,
-   0.4
+   0.529,
+   1.043,
+   0.44
   ]
  },
- "vertexEstimate": 1171
+ "vertexEstimate": 1225
 }

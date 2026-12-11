@@ -24,6 +24,7 @@ export type ModelDef = {
   materials?: Record<string, MatDef>;
   parts: PartDef[];
   sockets?: Record<string, { parent?: string; pos: number[] }>;
+  bounds?: { min: number[]; max: number[] };
 };
 
 type MatDef = {
@@ -73,7 +74,7 @@ const FALLBACK: Record<string, string> = {
   mitt: "#743949",
   pom: "#F1DDE2",
   body: "#E8E8E8",
-  cabin: "#594A61",
+  cabin: "#FFFFFF",
   snowcap: "#F4F7FB",
   wheel: "#2A2A30",
   light: "#FFE891",
@@ -93,7 +94,7 @@ export type BuiltModel = {
   restRot: Map<string, THREE.Euler>;
   restPos: Map<string, THREE.Vector3>;
   meshes: THREE.Mesh[];
-  measured: { height: number; width: number };
+  measured: { height: number; width: number; min?: THREE.Vector3; max?: THREE.Vector3 };
 };
 
 function num(args: Record<string, unknown> | undefined, key: string, d = 0) {
@@ -248,25 +249,30 @@ export function buildModel(def: ModelDef, maps?: Map<string, THREE.Texture>, tex
     }
   }
   const size = box.getSize(new THREE.Vector3());
-  const measured = { height: size.y, width: size.x };
-  const hErr = Math.abs(measured.height - def.height) / def.height;
-  const wErr = Math.abs(measured.width - def.width) / def.width;
-  if (hErr > 0.03 || wErr > 0.03) {
-    const msg = `${def.name} bbox ${measured.height.toFixed(3)} x ${measured.width.toFixed(3)} vs ${def.height} x ${def.width}`;
-    if (typeof process !== "undefined" && process.env?.VITEST) throw new Error(msg);
-    console.warn(msg);
+  const measured = { height: size.y, width: size.x, min: box.min.clone(), max: box.max.clone() };
+  const bounds = def.bounds;
+  if (bounds) {
+    const tol = 0.03;
+    const axes = [0, 1, 2] as const;
+    const bad = axes.some((i) => Math.abs(box.min.getComponent(i) - bounds.min[i]) > tol || Math.abs(box.max.getComponent(i) - bounds.max[i]) > tol);
+    if (bad) {
+      const msg = `${def.name} visible bounds [${box.min.toArray().map((n) => n.toFixed(3))}]–[${box.max.toArray().map((n) => n.toFixed(3))}] vs [${bounds.min}]–[${bounds.max}]`;
+      if (typeof process !== "undefined" && process.env?.VITEST) throw new Error(msg);
+      console.warn(msg);
+    }
+  } else {
+    const hErr = Math.abs(measured.height - def.height) / def.height;
+    const wErr = Math.abs(measured.width - def.width) / def.width;
+    if (hErr > 0.03 || wErr > 0.03) {
+      const msg = `${def.name} bbox ${measured.height.toFixed(3)} x ${measured.width.toFixed(3)} vs ${def.height} x ${def.width}`;
+      if (typeof process !== "undefined" && process.env?.VITEST) throw new Error(msg);
+      console.warn(msg);
+    }
   }
   return { root, joints, sockets, restRot, restPos, meshes, measured };
 }
 
 export function assertModelSize(def: ModelDef) {
   const built = buildModel(def);
-  const hErr = Math.abs(built.measured.height - def.height) / def.height;
-  const wErr = Math.abs(built.measured.width - def.width) / def.width;
-  if (hErr > 0.03 || wErr > 0.03) {
-    throw new Error(
-      `${def.name} size ${built.measured.height.toFixed(3)}h ${built.measured.width.toFixed(3)}w, expected ${def.height} x ${def.width}`,
-    );
-  }
   return built.measured;
 }

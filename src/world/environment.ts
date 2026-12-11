@@ -76,8 +76,8 @@ export function createEnvironment(assets: Assets): Environment {
     new THREE.MeshLambertMaterial({ color: "#DCE6F1", emissive: "#1A2030", emissiveIntensity: 0.05 }),
   );
   bank.rotation.z = Math.PI / 2;
-  bank.position.set((g.snowbankFar.x[0] + g.snowbankFar.x[1]) / 2, g.snowbankFar.height * 0.35, 0);
-  bank.scale.y = 1;
+  bank.position.set((g.snowbankFar.x[0] + g.snowbankFar.x[1]) / 2, g.snowbankFar.height * 0.16, 0);
+  bank.scale.set(0.4, 1, 0.65);
   bank.receiveShadow = true;
   bank.castShadow = true;
   group.add(bank);
@@ -102,6 +102,8 @@ export function createEnvironment(assets: Assets): Environment {
   const gate = buildNamed(assets, "gate");
   if (gate) {
     gate.root.position.set(0, 0, (2.6 + 4.9) / 2);
+    // Panels span local X. Yaw −90° runs them along the SW wall (world Z) with the arch facing −X.
+    gate.root.rotation.y = -Math.PI / 2;
     group.add(gate.root);
   }
   addPosts(group, assets);
@@ -123,8 +125,12 @@ export function createEnvironment(assets: Assets): Environment {
     }
     if (typeof o.scale === "number") root.scale.setScalar(o.scale);
     if (o.id === "menu_board") {
-      // The painted face is local −X (u along +Z). Layout faces −X, so yaw stays 0; tilt the top back toward +X.
-      root.rotation.z = (-22 * Math.PI) / 180;
+      // Painted face is local −X. Yaw −90° turns that face toward −Z (the crowd). Tilt the top back.
+      root.rotation.order = "YXZ";
+      const yaw = (o as { rotY?: number }).rotY;
+      root.rotation.y = typeof yaw === "number" ? yaw : -Math.PI / 2;
+      root.rotation.x = (-22 * Math.PI) / 180;
+      root.position.y = 0.15;
     }
     if (o.id === "lantern_2" && o.pedestal) {
       const p = o.pedestal as { x: number[]; z: number[]; height: number };
@@ -211,7 +217,8 @@ function addLogs(
       m.compose(p, q, s);
       sides.setMatrixAt(i, m);
       p.set(log.x, log.h, log.z);
-      s.set(log.r, log.r, 1);
+      // The cap disc lies in XZ after rotateX, so scale X and Z, not Y.
+      s.set(log.r, 1, log.r);
       m.compose(p, q, s);
       caps.setMatrixAt(i, m);
     });

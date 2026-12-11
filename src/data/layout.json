@@ -546,28 +546,17 @@
      "toDeg": 180
     },
     {
-     "type": "line",
+     "type": "ramp",
      "from": [
       2.05,
       3.0
      ],
      "to": [
       2.05,
-      1.0
-     ]
-    },
-    {
-     "type": "ramp",
-     "from": [
-      2.05,
-      1.0
-     ],
-     "to": [
-      2.05,
-      0.45
+      0.95
      ],
      "y0": 0.2,
-     "y1": 0.8
+     "y1": 0.82
     }
    ],
    "note": "items flow cauldron\u2192counter. arc angle measured in XZ plane: point = center + r*(cos a, sin a) with (X,Z)."

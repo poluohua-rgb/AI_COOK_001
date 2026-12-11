@@ -17,20 +17,18 @@ const FS = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
 varying float vH;
+uniform sampler2D uFlame;
 uniform sampler2D uStreak;
 uniform float uTime;
 uniform float uAlpha;
 uniform float uEdge;
 void main() {
   float h = clamp(vH, 0.0, 1.0);
-  vec3 hot = vec3(1.0, 1.0, 0.94);
-  vec3 mid = vec3(0.98, 1.0, 0.0);
-  vec3 top = vec3(0.949, 1.0, 0.086);
-  vec3 col = h < 0.25 ? mix(hot, mid, h / 0.25) : mix(mid, top, (h - 0.25) / 0.75);
-  float streak = texture2D(uStreak, vec2(vUv.x, vUv.y - uTime * 3.0)).r;
-  float a = uAlpha * (1.0 - h * 0.55) * (0.55 + 0.45 * streak);
-  if (vUv.x > 1.0 - uEdge) a *= 1.6;
-  gl_FragColor = vec4(col, a);
+  vec4 flame = texture2D(uFlame, vec2(vUv.x, h));
+  float streak = texture2D(uStreak, vec2(vUv.x * 3.0, h - uTime * 1.6)).r;
+  float side = uEdge > 0.5 ? smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x) : 1.0;
+  float a = uAlpha * flame.a * side * (0.35 + 0.65 * streak);
+  gl_FragColor = vec4(flame.rgb, a);
 }
 `;
 
@@ -41,11 +39,18 @@ export function createBeams(assets: Assets) {
     streak.wrapS = THREE.RepeatWrapping;
     streak.wrapT = THREE.RepeatWrapping;
   }
+  const flameTex = textureOf(assets, "beam_flame.png");
+  if (flameTex) {
+    flameTex.wrapS = THREE.RepeatWrapping;
+    flameTex.wrapT = THREE.ClampToEdgeWrapping;
+    flameTex.colorSpace = THREE.SRGBColorSpace;
+  }
   const ringTex = textureOf(assets, "ring_glow.png");
   const mats: THREE.ShaderMaterial[] = [];
   const makeMat = () => {
     const mat = new THREE.ShaderMaterial({
       uniforms: {
+        uFlame: { value: flameTex },
         uStreak: { value: streak },
         uTime: { value: 0 },
         uAlpha: { value: 0 },
@@ -64,15 +69,16 @@ export function createBeams(assets: Assets) {
   };
 
   const b1 = timeline.beams[0];
-  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(b1.radius ?? 0.55, b1.radius ?? 0.55, b1.height ?? 3.2, 20, 1, true), makeMat());
-  cyl.position.set(b1.center![0], (b1.height ?? 3.2) / 2, b1.center![1]);
-  cyl.renderOrder = 10;
-  group.add(cyl);
-  const ring1 = ring(b1.center![0], b1.center![1], (b1.radius ?? 0.55) * 2.2, ringTex);
+  const flameMat = makeMat();
+  flameMat.uniforms.uEdge.value = 1;
+  const flame = crossFlame(b1.center![0], b1.center![1], 1.35, b1.height ?? 2.2, flameMat);
+  group.add(flame);
+  const sparks = sparkPool(group, 18);
+  const ring1 = ring(b1.center![0], b1.center![1], (b1.radius ?? 0.55) * 3.2, ringTex);
   group.add(ring1);
 
-  const curtain2 = curtain(BELT1, b1.height ? 1.4 : 1.4, makeMat());
-  const curtain3 = curtain(BELT2, 1.4, makeMat());
+  const curtain2 = curtain(BELT1, timeline.beams[1].height ?? 1.4, makeMat());
+  const curtain3 = curtain(BELT2, timeline.beams[2].height ?? 1.4, makeMat());
   group.add(curtain2.mesh, curtain3.mesh);
 
   const b4 = timeline.beams[3];
@@ -83,10 +89,10 @@ export function createBeams(assets: Assets) {
   const update = (t: number) => {
     for (const m of mats) m.uniforms.uTime.value = t;
     const a1 = envelope(t, b1.t0, b1.t1);
-    (cyl.material as THREE.ShaderMaterial).uniforms.uAlpha.value = a1;
-    cyl.visible = a1 > 0.01;
-    ring1.visible = cyl.visible;
-    (ring1.material as THREE.MeshBasicMaterial).opacity = a1 * 0.8;
+    flameMat.uniforms.uAlpha.value = a1 * 0.85;
+    flame.visible = a1 > 0.01;
+    ring1.visible = flame.visible;
+    (ring1.material as THREE.MeshBasicMaterial).opacity = a1 * 0.55;
 
     const beam2 = timeline.beams[1];
     const beam3 = timeline.beams[2];
@@ -99,6 +105,16 @@ export function createBeams(assets: Assets) {
     const a4 = envelope(t, b4.t0, b4.t1);
     (shell.material as THREE.ShaderMaterial).uniforms.uAlpha.value = a4;
     shell.visible = a4 > 0.01;
+    const p2 = BELT1[Math.floor(BELT1.length / 2)];
+    const p3 = BELT2[Math.floor(BELT2.length / 2)];
+    const boxMidX = (box.x[0] + box.x[1]) / 2;
+    const boxMidZ = (box.z[0] + box.z[1]) / 2;
+    riseSparks(sparks, t, [
+      { on: a1, x: b1.center![0], z: b1.center![1], h: b1.height ?? 2.2 },
+      { on: a2, x: p2.x, z: p2.z, h: beam2.height ?? 1.4 },
+      { on: a3, x: p3.x, z: p3.z, h: beam3.height ?? 1.4 },
+      { on: a4, x: boxMidX, z: boxMidZ, h: b4.height ?? 1.6 },
+    ]);
   };
   return { group, update };
 }
@@ -180,6 +196,63 @@ function boxShell(x0: number, x1: number, z0: number, z1: number, h: number, mat
   const mesh = new THREE.Mesh(g, mat);
   mesh.renderOrder = 10;
   return mesh;
+}
+
+function crossFlame(x: number, z: number, w: number, h: number, mat: THREE.ShaderMaterial) {
+  const g = new THREE.Group();
+  for (const yaw of [0, Math.PI / 3, (2 * Math.PI) / 3]) {
+    const geo = new THREE.PlaneGeometry(w, h, 1, 6);
+    geo.translate(0, h / 2, 0);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, 0, z);
+    mesh.rotation.y = yaw;
+    mesh.renderOrder = 10;
+    mesh.frustumCulled = false;
+    g.add(mesh);
+  }
+  return g;
+}
+
+function sparkPool(group: THREE.Group, n: number) {
+  const sprites: THREE.Sprite[] = [];
+  for (let i = 0; i < n; i++) {
+    const mat = new THREE.SpriteMaterial({
+      color: "#FFF47A",
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      opacity: 0,
+    });
+    const s = new THREE.Sprite(mat);
+    s.visible = false;
+    s.renderOrder = 11;
+    group.add(s);
+    sprites.push(s);
+  }
+  return sprites;
+}
+
+function riseSparks(
+  sprites: THREE.Sprite[],
+  t: number,
+  beams: { on: number; x: number; z: number; h: number }[],
+) {
+  let i = 0;
+  for (const b of beams) {
+    for (let k = 0; k < 4 && i < sprites.length; k++, i++) {
+      const s = sprites[i];
+      if (b.on < 0.05) {
+        s.visible = false;
+        continue;
+      }
+      const u = (t * 1.7 + k * 0.23) % 1;
+      s.visible = true;
+      s.position.set(b.x + Math.sin(k * 2.1) * 0.22, u * b.h, b.z + Math.cos(k * 1.7) * 0.22);
+      s.scale.setScalar(0.1 + 0.08 * (1 - u));
+      (s.material as THREE.SpriteMaterial).opacity = b.on * (1 - u) * 0.85;
+    }
+  }
+  for (; i < sprites.length; i++) sprites[i].visible = false;
 }
 
 function ring(x: number, z: number, size: number, tex: THREE.Texture | null) {

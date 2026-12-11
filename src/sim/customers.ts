@@ -27,8 +27,8 @@ const INITIAL: { x: number; z: number; i: number; j: number }[] = [
 
 function slotXZ(i: number, j: number) {
   return {
-    x: 1.75 + 0.85 * i + 0.42 * (((j % 2) + 2) % 2),
-    z: -0.4 - 1.0 * j,
+    x: 1.75 + 0.85 * i + 0.36 * (((j % 2) + 2) % 2),
+    z: -0.12 - 0.85 * j,
   };
 }
 
@@ -64,7 +64,9 @@ export function createCustomers(assets: Assets): Customers {
       parts.push({ mesh: inst });
     }
   }
+  const mugs = instancedMugs(assets, agents.length, group);
   const dummy = new THREE.Object3D();
+  const hand = new THREE.Object3D();
   const bubbles: Customers["bubbles"] = [];
   const update = (t: number) => {
     bubbles.length = 0;
@@ -76,14 +78,25 @@ export function createCustomers(assets: Assets): Customers {
         dummy.rotation.set(0, 0, 0);
       } else {
         dummy.position.set(pose.x, pose.y, pose.z);
-        dummy.rotation.set(0, 0, pose.roll);
+        dummy.rotation.set(0, pose.yaw, pose.roll);
         dummy.scale.setScalar(pose.scale);
-        if (pose.bubble) bubbles.push({ x: pose.x, y: pose.y + 1.75, z: pose.z, s: pose.bubble });
+        if (pose.bubble) bubbles.push({ x: pose.x, y: pose.y + 1.5, z: pose.z, s: pose.bubble });
       }
       dummy.updateMatrix();
       for (const p of parts) p.mesh.setMatrixAt(idx, dummy.matrix);
+      if (pose?.holdMug) {
+        hand.position.set(pose.x + Math.sin(pose.yaw) * 0.28, pose.y + 0.82, pose.z + Math.cos(pose.yaw) * 0.28);
+        hand.rotation.set(0, pose.yaw, 0.3);
+        hand.scale.setScalar(0.5);
+      } else {
+        hand.position.set(0, -20, 0);
+        hand.scale.setScalar(0.0001);
+      }
+      hand.updateMatrix();
+      for (const m of mugs) m.setMatrixAt(idx, hand.matrix);
     });
     for (const p of parts) p.mesh.instanceMatrix.needsUpdate = true;
+    for (const m of mugs) m.instanceMatrix.needsUpdate = true;
   };
   return { group, bubbles, update };
 }
@@ -134,7 +147,7 @@ function buildAgents(): Agent[] {
   return out;
 }
 
-function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; roll: number; scale: number; bubble: number } | null {
+function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; roll: number; yaw: number; scale: number; bubble: number; holdMug: boolean } | null {
   const home = slotXZ(a.i, a.k);
   let x = home.x;
   let z = home.z;
@@ -148,17 +161,21 @@ function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; rol
   }
   let scale = 1;
   let yBob = 0;
+  let yaw = 0;
+  let holdMug = false;
   const phase = hash01(a.i + 4, a.k + 9);
   if (a.served && t >= a.arrival) {
     const shift = columnShift(a.i, t);
     const row = a.k - shift.done - shift.partial;
     if (shift.vanish && a.k === shift.front) {
       const p = slotXZ(a.i, 0);
-      x = p.x;
-      z = p.z;
       const u = shift.vanish;
-      yBob = Math.sin(u * Math.PI) * 0.12;
-      scale = 1 - u;
+      x = p.x;
+      z = p.z - u * 1.7;
+      yaw = Math.PI * Math.min(1, u * 2.4);
+      yBob = Math.abs(Math.sin(u * Math.PI * 3)) * 0.1;
+      holdMug = true;
+      scale = u > 0.78 ? 1 - (u - 0.78) / 0.22 : 1;
       if (scale < 0.02) return null;
     } else {
       if (row < -0.05 || row > 12) return null;
@@ -182,13 +199,13 @@ function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; rol
     const next = nextServe(a.i, t);
     const atFront = a.k === shift.front && !shift.vanish;
     const ready = a.i === 2 && a.k === 0 ? t >= 0 : t >= a.arrival + 0.3;
-    if (atFront && ready && (next == null || t < next)) {
+    if (t < 14 && (a.i === 1 || a.i === 2) && atFront && ready && next != null && t < next) {
       const age = a.i === 2 && a.k === 0 && t < 0.2 ? t / 0.2 : Math.min(1, (t - Math.max(a.arrival, shift.settled)) / 0.2);
       bubble = age < 0.65 ? (age / 0.65) * 1.1 : 1.1 - (age - 0.65) * (0.1 / 0.35);
       bubble = Math.max(0, Math.min(1.1, bubble));
     }
   }
-  return { x, y: yBob, z, roll, scale, bubble };
+  return { x, y: yBob, z, roll, yaw, scale, bubble, holdMug };
 }
 
 function columnShift(col: number, t: number) {
@@ -205,7 +222,7 @@ function columnShift(col: number, t: number) {
       continue;
     }
     front = done;
-    if (t >= s && t < s + 0.25) vanish = (t - s) / 0.25;
+    if (t >= s && t < s + 0.55) vanish = (t - s) / 0.55;
     if (t >= s + 0.1) partial = easeInOutCubic((t - (s + 0.1)) / 0.35);
     break;
   }
@@ -216,6 +233,27 @@ function columnShift(col: number, t: number) {
 function nextServe(col: number, t: number) {
   for (const s of servesFor(col)) if (s > t - 1e-4) return s;
   return null;
+}
+
+function instancedMugs(assets: Assets, count: number, group: THREE.Group) {
+  const built = buildNamed(assets, "mug");
+  const out: THREE.InstancedMesh[] = [];
+  if (!built) return out;
+  built.root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(built.root.matrixWorld).invert();
+  for (const mesh of built.meshes) {
+    if (!mesh.visible) continue;
+    const geo = mesh.geometry.clone();
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld));
+    const mat = (mesh.material as THREE.Material).clone();
+    const inst = new THREE.InstancedMesh(geo, mat, count);
+    inst.count = count;
+    inst.frustumCulled = false;
+    inst.castShadow = true;
+    group.add(inst);
+    out.push(inst);
+  }
+  return out;
 }
 
 function clamp01(v: number) {

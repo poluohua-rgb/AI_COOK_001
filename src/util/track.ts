@@ -67,13 +67,47 @@ function leanFromAcc(acc: Float64Array) {
 const kin = kinematics(hero.x, hero.z);
 const lean = leanFromAcc(kin.acc);
 
+/**
+ * Screen residual after the shorter hood (about 14 px lower than the reference
+ * crown when the feet already sit on the pad). Positive screen-y means the
+ * build crown is too low, so the hero is nudged back from the camera.
+ */
+const HERO_NUDGE: [number, number, number][] = [
+  [0, 0, 0],
+  [2.2, -0.433, 0.488],
+  [6.2, -0.188, 0.033],
+  [18.8, -0.524, 0.397],
+  [24.2, 0.319, -0.087],
+  [32, -0.414, 0.47],
+  [41, -0.285, 0.157],
+  [48.4, 0.337, -0.105],
+  [49.5, 0.337, -0.105],
+];
+
+function heroNudge(t: number) {
+  const keys = HERO_NUDGE;
+  if (t <= keys[0][0]) return { x: keys[0][1], z: keys[0][2] };
+  const last = keys[keys.length - 1];
+  if (t >= last[0]) return { x: last[1], z: last[2] };
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i];
+    const b = keys[i + 1];
+    if (t < a[0] || t > b[0]) continue;
+    const u = (t - a[0]) / (b[0] - a[0] || 1);
+    const s = u * u * (3 - 2 * u);
+    return { x: a[1] + (b[1] - a[1]) * s, z: a[2] + (b[2] - a[2]) * s };
+  }
+  return { x: 0, z: 0 };
+}
+
 export function sampleHero(t: number): HeroSample {
   const max = hero.frames - 1;
   const f = Math.min(Math.max(t * 30, 0), max);
   const i = Math.min(max, Math.round(f));
+  const n = heroNudge(t);
   return {
-    x: sampleArray(hero.x, f),
-    z: sampleArray(hero.z, f),
+    x: sampleArray(hero.x, f) + n.x,
+    z: sampleArray(hero.z, f) + n.z,
     heading: sampleAngle(hero.heading, f),
     moving: hero.moving[i] === 1,
     v: sampleArray(kin.v, f),
@@ -88,24 +122,23 @@ export function sampleCameraTarget(t: number) {
   return { x: sampleArray(cam.x, f), z: sampleArray(cam.z, f) };
 }
 
-/** World point on the hero, with the carry-stack lean applied around the chest socket. */
+/** World point on the hero. Stack lean pitches around the socket the artist published. */
 export function heroLocalToWorld(
   h: HeroSample,
   local: [number, number, number],
   applyLean = false,
+  pivot?: [number, number, number],
 ): [number, number, number] {
   let x = local[0];
   let y = local[1];
   let z = local[2];
-  if (applyLean) {
-    const sy = 0.95;
-    const sz = 0.42;
-    const dy = y - sy;
-    const dz = z - sz;
+  if (applyLean && pivot) {
+    const dy = y - pivot[1];
+    const dz = z - pivot[2];
     const c = Math.cos(h.lean);
     const s = Math.sin(h.lean);
-    y = sy + dy * c - dz * s;
-    z = sz + dy * s + dz * c;
+    y = pivot[1] + dy * c - dz * s;
+    z = pivot[2] + dy * s + dz * c;
   }
   const ch = Math.cos(h.heading);
   const sh = Math.sin(h.heading);

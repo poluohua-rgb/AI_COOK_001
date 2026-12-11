@@ -11,7 +11,7 @@ export function createGlows(assets: Assets) {
     .map((o) => glow(tex, o.pos![0], o.pos![2], 2.0, "#FFCB93"));
   group.add(fire, ...lanterns);
   const update = (t: number) => {
-    const flick = 0.45 * (1 + 0.12 * Math.sin(2 * Math.PI * 11 * t) + 0.08 * Math.sin(2 * Math.PI * 17 * t + 1));
+    const flick = 0.7 * (1 + 0.12 * Math.sin(2 * Math.PI * 11 * t) + 0.08 * Math.sin(2 * Math.PI * 17 * t + 1));
     (fire.material as THREE.MeshBasicMaterial).opacity = flick;
   };
   return { group, update };

@@ -42,6 +42,7 @@ const TEXTURES = [
   "conveyor_slats.png",
   "conveyor_rail.png",
   "beam_streaks.png",
+  "beam_flame.png",
   "ring_glow.png",
   "glow_radial.png",
   "trail.png",

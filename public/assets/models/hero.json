@@ -1,8 +1,8 @@
 {
  "name": "hero",
- "version": 1,
- "height": 1.78,
- "width": 1.04,
+ "version": 2,
+ "height": 1.47,
+ "width": 1.3,
  "forward": "+Z",
  "textures": {
   "atlas": "hero_atlas.png"
@@ -43,7 +43,7 @@
    },
    "pos": [
     0.0,
-    0.36,
+    0.26,
     0.0
    ],
    "visible": false
@@ -53,19 +53,19 @@
    "parent": "hips",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.15,
-    "rBottom": 0.14,
-    "h": 0.26,
-    "seg": 12
+    "rTop": 0.125,
+    "rBottom": 0.115,
+    "h": 0.2,
+    "seg": 10
    },
    "pos": [
-    -0.2,
+    -0.15,
     0.0,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.13,
+    -0.1,
     0.0
    ],
    "mat": "parka",
@@ -83,15 +83,15 @@
    "parent": "legL",
    "prim": "roundBox",
    "args": {
-    "w": 0.26,
+    "w": 0.22,
     "h": 0.14,
-    "d": 0.36,
+    "d": 0.3,
     "r": 0.05
    },
    "pos": [
     0.0,
-    -0.29,
-    0.04
+    -0.19,
+    0.03
    ],
    "mat": "leather",
    "uv": {
@@ -108,19 +108,19 @@
    "parent": "hips",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.15,
-    "rBottom": 0.14,
-    "h": 0.26,
-    "seg": 12
+    "rTop": 0.125,
+    "rBottom": 0.115,
+    "h": 0.2,
+    "seg": 10
    },
    "pos": [
-    0.2,
+    0.15,
     0.0,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.13,
+    -0.1,
     0.0
    ],
    "mat": "parka",
@@ -138,15 +138,15 @@
    "parent": "legR",
    "prim": "roundBox",
    "args": {
-    "w": 0.26,
+    "w": 0.22,
     "h": 0.14,
-    "d": 0.36,
+    "d": 0.3,
     "r": 0.05
    },
    "pos": [
     0.0,
-    -0.29,
-    0.04
+    -0.19,
+    0.03
    ],
    "mat": "leather",
    "uv": {
@@ -161,21 +161,59 @@
   {
    "id": "torso",
    "parent": "hips",
-   "prim": "cylinder",
+   "prim": "lathe",
    "args": {
-    "rTop": 0.38,
-    "rBottom": 0.45,
-    "h": 0.74,
+    "points": [
+     [
+      0.425,
+      -0.06
+     ],
+     [
+      0.435,
+      0.01
+     ],
+     [
+      0.425,
+      0.08
+     ],
+     [
+      0.41,
+      0.15
+     ],
+     [
+      0.395,
+      0.22
+     ],
+     [
+      0.385,
+      0.29
+     ],
+     [
+      0.37,
+      0.36
+     ],
+     [
+      0.35,
+      0.43
+     ],
+     [
+      0.32,
+      0.5
+     ],
+     [
+      0.27,
+      0.56
+     ],
+     [
+      0.19,
+      0.6
+     ]
+    ],
     "seg": 16
    },
    "pos": [
     0.0,
     0.0,
-    0.0
-   ],
-   "pivot": [
-    0.0,
-    0.37,
     0.0
    ],
    "mat": "parka",
@@ -185,12 +223,6 @@
      256,
      512,
      256
-    ],
-    "cap": [
-     0,
-     512,
-     512,
-     128
     ]
    }
   },
@@ -199,13 +231,13 @@
    "parent": "torso",
    "prim": "torus",
    "args": {
-    "R": 0.44,
-    "r": 0.07,
+    "R": 0.42,
+    "r": 0.06,
     "seg": 16
    },
    "pos": [
     0.0,
-    0.04,
+    -0.03,
     0.0
    ],
    "rot": [
@@ -224,17 +256,17 @@
    }
   },
   {
-   "id": "shoulderFur",
+   "id": "collarFur",
    "parent": "torso",
    "prim": "torus",
    "args": {
-    "R": 0.34,
-    "r": 0.08,
+    "R": 0.22,
+    "r": 0.075,
     "seg": 14
    },
    "pos": [
     0.0,
-    0.74,
+    0.585,
     0.0
    ],
    "rot": [
@@ -257,15 +289,15 @@
    "parent": "torso",
    "prim": "roundBox",
    "args": {
-    "w": 0.14,
-    "h": 0.12,
+    "w": 0.12,
+    "h": 0.1,
     "d": 0.05,
     "r": 0.02
    },
    "pos": [
     0.0,
-    0.27,
-    -0.43
+    0.215,
+    -0.39
    ],
    "mat": "leather",
    "uv": {
@@ -288,7 +320,7 @@
    },
    "pos": [
     0.0,
-    1.06,
+    0.93,
     0.0
    ],
    "visible": false
@@ -298,7 +330,7 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.36,
+    "r": 0.27,
     "wSeg": 16,
     "hSeg": 12
    },
@@ -310,12 +342,12 @@
    "pivot": [
     0.0,
     0.0,
-    -0.05
+    -0.02
    ],
    "scale": [
     1.0,
-    1.0,
-    0.85
+    1.02,
+    0.9
    ],
    "mat": "parka",
    "uv": {
@@ -332,14 +364,14 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.25,
+    "r": 0.19,
     "wSeg": 14,
     "hSeg": 10
    },
    "pos": [
     0.0,
-    -0.02,
-    0.18
+    -0.015,
+    0.135
    ],
    "scale": [
     1.0,
@@ -361,14 +393,14 @@
    "parent": "head",
    "prim": "torus",
    "args": {
-    "R": 0.27,
-    "r": 0.07,
+    "R": 0.2,
+    "r": 0.055,
     "seg": 14
    },
    "pos": [
     0.0,
     0.0,
-    0.22
+    0.165
    ],
    "mat": "fur",
    "uv": {
@@ -385,14 +417,14 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.05,
+    "r": 0.04,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
     0.0,
-    -0.035,
-    0.355
+    -0.026,
+    0.265
    ],
    "mat": "skin",
    "uv": {
@@ -409,14 +441,14 @@
    "parent": "head",
    "prim": "sphere",
    "args": {
-    "r": 0.2,
+    "r": 0.15,
     "wSeg": 14,
     "hSeg": 10
    },
    "pos": [
     0.0,
-    -0.2,
-    0.26
+    -0.15,
+    0.195
    ],
    "scale": [
     1.1,
@@ -438,14 +470,14 @@
    "parent": "head",
    "prim": "capsule",
    "args": {
-    "r": 0.045,
-    "len": 0.18,
+    "r": 0.034,
+    "len": 0.135,
     "seg": 8
    },
    "pos": [
     0.0,
-    -0.085,
-    0.35
+    -0.064,
+    0.262
    ],
    "rot": [
     0.0,
@@ -467,15 +499,15 @@
    "parent": "head",
    "prim": "roundBox",
    "args": {
-    "w": 0.12,
-    "h": 0.045,
-    "d": 0.06,
-    "r": 0.02
+    "w": 0.09,
+    "h": 0.034,
+    "d": 0.045,
+    "r": 0.015
    },
    "pos": [
-    -0.085,
-    0.065,
-    0.335
+    -0.064,
+    0.049,
+    0.25
    ],
    "rot": [
     0.0,
@@ -497,14 +529,14 @@
    "parent": "head",
    "prim": "cone",
    "args": {
-    "r": 0.07,
-    "h": 0.16,
+    "r": 0.053,
+    "h": 0.12,
     "seg": 8
    },
    "pos": [
-    -0.06,
-    -0.44,
-    0.28
+    -0.045,
+    -0.33,
+    0.21
    ],
    "rot": [
     180.0,
@@ -526,15 +558,15 @@
    "parent": "head",
    "prim": "roundBox",
    "args": {
-    "w": 0.12,
-    "h": 0.045,
-    "d": 0.06,
-    "r": 0.02
+    "w": 0.09,
+    "h": 0.034,
+    "d": 0.045,
+    "r": 0.015
    },
    "pos": [
-    0.085,
-    0.065,
-    0.335
+    0.064,
+    0.049,
+    0.25
    ],
    "rot": [
     0.0,
@@ -556,14 +588,14 @@
    "parent": "head",
    "prim": "cone",
    "args": {
-    "r": 0.07,
-    "h": 0.16,
+    "r": 0.053,
+    "h": 0.12,
     "seg": 8
    },
    "pos": [
-    0.06,
-    -0.44,
-    0.28
+    0.045,
+    -0.33,
+    0.21
    ],
    "rot": [
     180.0,
@@ -585,19 +617,24 @@
    "parent": "torso",
    "prim": "capsule",
    "args": {
-    "r": 0.12,
-    "len": 0.34,
+    "r": 0.14,
+    "len": 0.22,
     "seg": 8
    },
    "pos": [
-    -0.39,
-    0.66,
+    -0.35,
+    0.46,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.22,
+    -0.16,
     0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -25.0
    ],
    "mat": "parka",
    "uv": {
@@ -614,13 +651,13 @@
    "parent": "armL",
    "prim": "torus",
    "args": {
-    "R": 0.1,
-    "r": 0.04,
+    "R": 0.12,
+    "r": 0.05,
     "seg": 12
    },
    "pos": [
     0.0,
-    -0.4,
+    -0.33,
     0.0
    ],
    "rot": [
@@ -643,13 +680,13 @@
    "parent": "armL",
    "prim": "sphere",
    "args": {
-    "r": 0.11,
+    "r": 0.1,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
     0.0,
-    -0.5,
+    -0.42,
     0.02
    ],
    "mat": "leather",
@@ -667,19 +704,24 @@
    "parent": "torso",
    "prim": "capsule",
    "args": {
-    "r": 0.12,
-    "len": 0.34,
+    "r": 0.14,
+    "len": 0.22,
     "seg": 8
    },
    "pos": [
-    0.39,
-    0.66,
+    0.35,
+    0.46,
     0.0
    ],
    "pivot": [
     0.0,
-    -0.22,
+    -0.16,
     0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    25.0
    ],
    "mat": "parka",
    "uv": {
@@ -696,13 +738,13 @@
    "parent": "armR",
    "prim": "torus",
    "args": {
-    "R": 0.1,
-    "r": 0.04,
+    "R": 0.12,
+    "r": 0.05,
     "seg": 12
    },
    "pos": [
     0.0,
-    -0.4,
+    -0.33,
     0.0
    ],
    "rot": [
@@ -725,13 +767,13 @@
    "parent": "armR",
    "prim": "sphere",
    "args": {
-    "r": 0.11,
+    "r": 0.1,
     "wSeg": 8,
     "hSeg": 6
    },
    "pos": [
     0.0,
-    -0.5,
+    -0.42,
     0.02
    ],
    "mat": "leather",
@@ -749,25 +791,25 @@
    "parent": "armR",
    "prim": "cylinder",
    "args": {
-    "rTop": 0.025,
-    "rBottom": 0.025,
-    "h": 0.75,
+    "rTop": 0.022,
+    "rBottom": 0.022,
+    "h": 0.66,
     "seg": 8
    },
    "pos": [
     0.0,
-    -0.5,
+    -0.42,
     0.02
    ],
    "pivot": [
     0.0,
-    -0.27,
+    -0.24,
     0.0
    ],
    "rot": [
     -50.0,
     0.0,
-    0.0
+    -25.0
    ],
    "mat": "wood",
    "uv": {
@@ -785,13 +827,13 @@
    "parent": "spoon",
    "prim": "sphere",
    "args": {
-    "r": 0.07,
+    "r": 0.06,
     "wSeg": 10,
     "hSeg": 6
    },
    "pos": [
     0.0,
-    -0.63,
+    -0.56,
     0.0
    ],
    "scale": [
@@ -816,47 +858,55 @@
    "parent": "hips",
    "pos": [
     0,
-    0.59,
-    0.42
+    0.38,
+    0.62
+   ]
+  },
+  "back": {
+   "parent": "hips",
+   "pos": [
+    0,
+    0.42,
+    -0.45
    ]
   },
   "handL": {
    "parent": "hips",
    "pos": [
-    -0.42,
-    0.49,
-    0.3
+    -0.45,
+    0.32,
+    0.4
    ]
   },
   "handR": {
    "parent": "hips",
    "pos": [
-    0.42,
-    0.49,
-    0.3
+    0.45,
+    0.32,
+    0.4
    ]
   },
   "spoon": {
    "parent": "armR",
    "pos": [
     0,
-    -0.5,
+    -0.42,
     0.02
    ]
   }
  },
- "notes": "head is an invisible joint; the hood sphere is pushed back and flattened so the face shows. spoon (joint at the right mitt, rest pitch -50 deg) and its bowl are hidden until stirring.",
+ "notes": "Round 2: modelled at final size (do not scale the rig further). torso is a lathe bell coat; arms rest splayed 25 deg (rest rot z), so poses must add to the rest rotation. head is an invisible joint. Sockets: carry = bars in front of the belly, back = cash stack behind the back, handL/handR = 2 + 2 mugs. spoon (joint at the right mitt, rest pitch -50 deg) and its bowl are hidden until stirring.",
  "bounds": {
   "min": [
-   -0.53,
+   -0.648,
    0.0,
-   -0.51
+   -0.48
   ],
   "max": [
-   0.53,
-   1.78,
-   0.555
+   0.648,
+   1.465,
+   0.48
   ]
  },
- "vertexEstimate": 2868
+ "vertexEstimate": 2802
 }
