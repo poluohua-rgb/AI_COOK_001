@@ -1,0 +1,68 @@
+import * as THREE from "three";
+import type { BuiltModel } from "../assets/modelBuilder";
+import { DEG } from "../util/math";
+
+export function poseJoint(model: BuiltModel, id: string, x: number, y: number, z: number) {
+  const node = model.joints.get(id);
+  const rest = model.restRot.get(id);
+  if (!node || !rest) return;
+  node.rotation.set(rest.x + x, rest.y + y, rest.z + z);
+}
+
+export function resetPose(model: BuiltModel, ids: string[]) {
+  for (const id of ids) poseJoint(model, id, 0, 0, 0);
+}
+
+const LIMBS = ["legL", "legR", "armL", "armR", "torso", "hips"];
+
+export function applyLocomotion(
+  model: BuiltModel,
+  phase: number,
+  moving: boolean,
+  speed: number,
+  carrying: boolean,
+  idleT: number,
+) {
+  resetPose(model, LIMBS);
+  if (moving) {
+    const s = Math.sin(phase * Math.PI * 2);
+    const bob = Math.abs(Math.sin(phase * Math.PI * 2)) * 0.06;
+    poseJoint(model, "legL", s * 35 * DEG, 0, 0);
+    poseJoint(model, "legR", -s * 35 * DEG, 0, 0);
+    if (!carrying) {
+      poseJoint(model, "armL", -s * 40 * DEG, 8 * DEG, 0);
+      poseJoint(model, "armR", s * 40 * DEG, -8 * DEG, 0);
+    }
+    poseJoint(model, "hips", 0, 0, s * 5 * DEG);
+    const lean = Math.min(8, speed * 2.5) * DEG;
+    poseJoint(model, "torso", lean, 0, 0);
+    return bob;
+  }
+  const breathe = Math.sin(idleT * 1.2 * Math.PI * 2) * 0.02;
+  if (!carrying) {
+    poseJoint(model, "armL", 0, 8 * DEG, 0);
+    poseJoint(model, "armR", 0, -8 * DEG, 0);
+  }
+  return breathe;
+}
+
+export function applyCarryArms(model: BuiltModel, kind: "bars" | "mugs" | "cash") {
+  if (kind === "mugs") {
+    poseJoint(model, "armL", -60 * DEG, 35 * DEG, 0);
+    poseJoint(model, "armR", -60 * DEG, -35 * DEG, 0);
+  } else {
+    poseJoint(model, "armL", -75 * DEG, 12 * DEG, 0);
+    poseJoint(model, "armR", -75 * DEG, -12 * DEG, 0);
+  }
+}
+
+export function setSpoonVisible(model: BuiltModel, on: boolean) {
+  for (const mesh of model.meshes) {
+    if (mesh.name === "spoon_mesh" || mesh.name === "spoonBowl_mesh") mesh.visible = on;
+  }
+}
+
+export function showMesh(root: THREE.Object3D, name: string, on: boolean) {
+  const m = root.getObjectByName(name);
+  if (m) m.visible = on;
+}
