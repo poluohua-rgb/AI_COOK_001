@@ -204,7 +204,7 @@ export class Composite {
     this.composeMat.uniforms.uLinear.value = linear;
     this.composeMat.uniforms.uH.value = h;
     this.composeMat.uniforms.uY0.value = y0;
-    this.composeMat.uniforms.uGain.value = outro ? 0.92 : 0.37;
+    this.composeMat.uniforms.uGain.value = 0.37;
     renderer.setRenderTarget(null);
     renderer.setViewport(0, 0, CANVAS_W, CANVAS_H);
     renderer.setScissorTest(false);

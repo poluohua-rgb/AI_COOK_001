@@ -1,12 +1,13 @@
 import * as THREE from "three";
 import { textureOf, type Assets } from "../assets/loader";
 
+/** 0.42× the previous sprite size, at the pot's near lip. Tops stay at y ≤ 0.34 so they stay under the bowl. */
 const FLAMES = [
-  { x: 4.22, z: 4.12, s: 1.2 },
-  { x: 4.36, z: 4.22, s: 1.4 },
-  { x: 4.5, z: 4.08, s: 1.15 },
-  { x: 4.3, z: 3.98, s: 1.05 },
-  { x: 4.46, z: 4.28, s: 1.25 },
+  { x: 4.3, z: 4.05, s: 1.05 },
+  { x: 4.4, z: 4.16, s: 1.2 },
+  { x: 4.48, z: 4.02, s: 1.0 },
+  { x: 4.34, z: 3.96, s: 0.9 },
+  { x: 4.44, z: 4.22, s: 1.1 },
 ];
 
 export function createFire(assets: Assets) {
@@ -22,18 +23,21 @@ export function createFire(assets: Assets) {
     }
     const mat = new THREE.SpriteMaterial({
       map: map ?? undefined,
-      color: i % 2 === 0 ? "#FFF066" : "#FF7A14",
+      color: "#FF8A18",
       transparent: true,
       depthWrite: false,
-      opacity: 0.95,
-      blending: THREE.AdditiveBlending,
+      depthTest: true,
+      opacity: 0.85,
     });
     const s = new THREE.Sprite(mat);
-    s.scale.set(0.72 * f.s, 1.25 * f.s, 1);
-    s.position.set(f.x, 0.55, f.z);
-    s.renderOrder = 6;
+    const w = 0.72 * f.s * 0.42;
+    const h = 1.25 * f.s * 0.42;
+    s.scale.set(w, h, 1);
+    s.position.set(f.x, Math.min(0.2, 0.34 - h / 2), f.z);
+    s.renderOrder = 3;
     s.userData.offset = i * 2;
     s.userData.map = map;
+    s.userData.baseH = h;
     flames.push(s);
     group.add(s);
   });
@@ -43,8 +47,10 @@ export function createFire(assets: Assets) {
       const frame = (frameBase + (s.userData.offset as number)) % 8;
       const map = s.userData.map as THREE.Texture | null;
       if (map) map.offset.x = frame / 8;
-      const flick = 0.85 + 0.15 * Math.sin(t * 17 + i);
-      s.scale.y = 1.25 * FLAMES[i].s * flick;
+      const base = s.userData.baseH as number;
+      const flick = 0.9 + 0.1 * Math.sin(t * 17 + i);
+      s.scale.y = base * flick;
+      s.position.y = Math.min(0.2, 0.34 - (base * flick) / 2);
     });
   };
   return { group, update };

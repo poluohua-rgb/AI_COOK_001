@@ -96,24 +96,8 @@ export async function createOutro() {
     }
 
     lg.clearRect(0, 0, W, H);
-    paintWord(lg, whiteout, layout.whiteout, t, 50.4);
+    paintWord(lg, whiteout, layout.whiteout, t, 50.45);
     paintWord(lg, survival, layout.survival, t, 50.48);
-    if (t >= 50.65 && t <= 50.8) {
-      const boxes = layout.survival.boxes;
-      let tall = boxes[0];
-      for (const b of boxes) if (b[3] - b[1] > tall[3] - tall[1]) tall = b;
-      const u = 1 - Math.abs(t - 50.72) / 0.08;
-      if (u > 0 && tall) {
-        const cx = (tall[0] + tall[2]) / 2;
-        const cy = (tall[1] + tall[3]) / 2 - 105;
-        const flash = g.createRadialGradient(cx, cy, 2, cx, cy, 38);
-        flash.addColorStop(0, `rgba(255,248,107,${0.95 * u})`);
-        flash.addColorStop(0.45, `rgba(255,220,70,${0.45 * u})`);
-        flash.addColorStop(1, "rgba(255,248,107,0)");
-        g.fillStyle = flash;
-        g.fillRect(cx - 42, cy - 42, 84, 84);
-      }
-    }
     if (t >= 50.97 && t <= 51.27) {
       const u = (t - 50.97) / 0.3;
       const x = 140 + (345 - 140) * u;
@@ -126,12 +110,27 @@ export async function createOutro() {
       lg.restore();
     }
     g.drawImage(letters, 0, 0);
+    if (t >= 50.63 && t <= 50.8) {
+      const u = 1 - Math.abs(t - 50.7) / (t < 50.7 ? 0.07 : 0.1);
+      if (u > 0) {
+        const cx = 268;
+        const cy = 232 - 105;
+        const flash = g.createRadialGradient(cx, cy, 2, cx, cy, 38);
+        flash.addColorStop(0, `rgba(255,249,112,${0.95 * u})`);
+        flash.addColorStop(0.45, `rgba(255,224,48,${0.55 * u})`);
+        flash.addColorStop(1, "rgba(255,249,112,0)");
+        g.fillStyle = flash;
+        g.beginPath();
+        g.arc(cx, cy, 38, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
 
-    if (t >= 50.62 && cta) {
-      const u = clamp((t - 50.62) / 0.18, 0, 1);
+    if (t >= 50.7 && cta) {
+      const u = clamp((t - 50.7) / 0.18, 0, 1);
       g.save();
       g.filter = "contrast(1.35)";
-      stretch(g, cta, 164, 259, 159, 17, 0.8 + 0.2 * u, 1);
+      stretch(g, cta, 164, 259, 159, 17, 0.55 + 0.45 * u, 1);
       g.restore();
     }
     if (pill) popSprite(g, pill, t, 51.1, 114, 340, 123, 17);
@@ -167,22 +166,28 @@ function heroPos(t: number) {
 }
 
 function trench(g: CanvasRenderingContext2D, x: number, y: number) {
+  const x0 = -20;
+  const y0 = 352 - 105;
+  const dx = x - x0;
+  const dy = y - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  const mx = (x0 + x) / 2;
+  const my = (y0 + y) / 2;
   g.save();
   g.lineCap = "round";
   g.lineJoin = "round";
   g.beginPath();
-  g.moveTo(-20, 352 - 105);
+  g.moveTo(x0, y0);
   g.lineTo(x, y);
-  g.shadowColor = "rgba(143,162,190,0.65)";
-  g.shadowBlur = 12;
-  g.strokeStyle = "#8FA2BE";
-  g.globalAlpha = 0.55;
-  g.lineWidth = 25;
-  g.stroke();
-  g.shadowBlur = 0;
-  g.strokeStyle = "#EDF3FA";
-  g.globalAlpha = 0.75;
-  g.lineWidth = 7;
+  const grad = g.createLinearGradient(mx - nx * 11, my - ny * 11, mx + nx * 11, my + ny * 11);
+  grad.addColorStop(0, "#EDF3FA");
+  grad.addColorStop(0.5, "#D5DFEE");
+  grad.addColorStop(1, "#8FA2BE");
+  g.strokeStyle = grad;
+  g.lineWidth = 22;
+  g.filter = "blur(2.5px)";
   g.stroke();
   g.restore();
 }
@@ -198,9 +203,9 @@ function paintEarth(
 ) {
   const u = clamp((t - 50.33) / 0.27, 0, 1);
   const e = easeOutCubic(u);
-  const cx = 238;
-  const cy = 236 - 105;
-  const rx = Math.max(2, 148 * e);
+  const cx = 248.5;
+  const cy = 250.5 - 105;
+  const rx = Math.max(2, 154 * e);
   const ry = Math.max(2, 104 * e);
   mg.clearRect(0, 0, W, H);
   mg.fillStyle = "#ffffff";
@@ -218,9 +223,9 @@ function paintEarth(
   mg.fill();
   eg.setTransform(1, 0, 0, 1, 0, 0);
   eg.clearRect(0, 0, W, H);
-  eg.drawImage(earth, cx - rx, cy - ry, rx * 2, ry * 2);
+  eg.drawImage(earth, 0, 0, W, H);
   eg.globalCompositeOperation = "destination-in";
-  eg.filter = "blur(18px)";
+  eg.filter = "blur(13px)";
   eg.drawImage(mask, 0, 0);
   eg.filter = "none";
   eg.globalCompositeOperation = "source-over";

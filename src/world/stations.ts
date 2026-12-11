@@ -149,7 +149,10 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   src.height = S;
   const g = src.getContext("2d")!;
   g.clearRect(0, 0, S, S);
-  const iconMul = icon === "conveyor" ? 1.7 : icon === "chef" ? 1.4 : 1;
+  const pad4 = cost >= 100;
+  const pad1 = icon === "chef" && !pad4;
+  const boost = pad4 ? 1.45 : pad1 ? 1.3 : 1;
+  const iconMul = (icon === "conveyor" ? 1.7 : icon === "chef" ? 1.4 : 1) * (pad1 ? 1.3 : 1);
   if (icon && value > 0) {
     const icons = textureOf(assets, "pad_icons.png");
     const img = icons?.image as CanvasImageSource | undefined;
@@ -165,7 +168,7 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   const text = String(Math.max(0, value));
   const dw = 48;
   const dh = 64;
-  const scale = cost >= 100 ? 2.2 : 0.55 * 2.6 * (icon === "chef" ? 1.4 : 1);
+  const scale = (cost >= 100 ? 2.2 : 0.55 * 2.6 * (icon === "chef" ? 1.4 : 1)) * boost;
   const gw = dw * scale;
   const gh = dh * scale;
   const rowW = text.length * gw;

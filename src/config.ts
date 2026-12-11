@@ -23,7 +23,7 @@ export const CAM_OFFSET = 20;
  * (target + 6, 24, target − 2.6).
  */
 export const LIGHT = {
-  hemiIntensity: 2.9,
+  hemiIntensity: 2.72,
   hemiSky: 0xEAEEF8,
   hemiGround: 0xccd0dc,
   dirIntensity: 0.85,

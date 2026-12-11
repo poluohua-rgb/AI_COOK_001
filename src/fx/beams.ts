@@ -82,13 +82,13 @@ export function createBeams(assets: Assets) {
   const b1 = timeline.beams[0];
   const flameMat = makeMat(0);
   flameMat.uniforms.uEdge.value = 1;
-  const flame = columnFlame(b1.center![0], b1.center![1], b1.height ?? 2.2, flameMat);
+  const flame = columnFlame(b1.center![0], b1.center![1], (b1.height ?? 2.2) * 0.72, flameMat);
   group.add(flame);
   const padGlow = floorBand(b1.center![0], b1.center![1], 1.7, 1.15, floorMap);
   group.add(padGlow);
 
   const h2 = (timeline.beams[1].height ?? 1.4) * 1.25;
-  const h3 = (timeline.beams[2].height ?? 1.4) * 1.25;
+  const h3 = (timeline.beams[2].height ?? 1.4) * 1.25 * 0.78;
   const layers2 = layeredCurtain(BELT1, h2, makeMat(0));
   const layers3 = layeredCurtain(BELT2, h3, makeMat(0));
   group.add(layers2.group, layers3.group);

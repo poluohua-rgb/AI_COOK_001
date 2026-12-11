@@ -263,7 +263,7 @@ function blob(png) {
     const b = png.data[i * 4 + 2];
     const y = (i / w) | 0;
     const { hh, s, v } = hsv(r, g, b);
-    if (y > 80 && y < 420 && hh >= 165 && hh <= 205 && s > 0.32 && v > 0.5) mask[i] = 1;
+    if (y > 80 && y < 420 && hh >= 198 && hh <= 225 && s > 0.32 && v > 0.5) mask[i] = 1;
   }
   const seen = new Uint8Array(w * h);
   let best = null;
@@ -412,8 +412,9 @@ async function sideBySide() {
   await run(ff, [
     "-y", "-i", refVideo, "-i", build,
     "-filter_complex",
-    "[0:v]scale=480:480,setsar=1[a];[1:v]scale=480:480,setsar=1[b];[a][b]hstack",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-shortest", out,
+    "[0:v]scale=480:480,setsar=1[a];[1:v]scale=480:480,setsar=1[b];[a][b]hstack[v]",
+    "-map", "[v]", "-map", "0:a:0?",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-c:a", "aac", "-shortest", out,
   ]);
 }
 

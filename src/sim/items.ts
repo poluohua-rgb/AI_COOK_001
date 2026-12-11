@@ -139,7 +139,7 @@ function writeRibbon(ribbon: ReturnType<typeof trailRibbon>, segs: Seg[]) {
       col[c] = 1;
       col[c + 1] = s.green ? 0.9 : 1;
       col[c + 2] = s.green ? 0.7 : 1;
-      col[c + 3] = 0.85;
+      col[c + 3] = 0.58 * (1 - uu * 0.72);
       uv[v * 2] = uu;
       uv[v * 2 + 1] = side < 0 ? 0 : 1;
       v++;
@@ -159,7 +159,7 @@ function puffPool(group: THREE.Group, n: number) {
   const sprites: THREE.Sprite[] = [];
   for (let i = 0; i < n; i++) {
     const mat = new THREE.SpriteMaterial({
-      color: i % 2 ? "#D8FFC4" : "#FFFFFF",
+      color: "#E6FFE8",
       transparent: true,
       depthWrite: false,
       opacity: 0,
@@ -182,8 +182,8 @@ function burstPuffs(sprites: THREE.Sprite[], t: number) {
     const col = i % 4;
     const row = Math.floor(i / 4);
     s.position.set(1.55 + col * 0.95, 0.55 + u * 0.9, -0.25 - row * 0.75);
-    s.scale.setScalar(0.22 + 0.35 * (1 - u));
-    (s.material as THREE.SpriteMaterial).opacity = 0.75 * (1 - u);
+    s.scale.setScalar((0.22 + 0.35 * (1 - u)) * 1.8);
+    (s.material as THREE.SpriteMaterial).opacity = 0.85 * (1 - u);
   });
 }
 

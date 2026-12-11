@@ -1,6 +1,6 @@
 # AI_COOK_001
 
-Deterministic Three.js recreation of the 53.5 s hot-chocolate stand spot. Timing, layout and camera come from `src/data/*.json`. Art in `public/assets/` is original procedural work from the artist. The reference video is never copied into this repo and its pixels and audio are not used as textures.
+Deterministic Three.js recreation of the 53.5 s hot-chocolate stand spot. Timing, layout and camera come from `src/data/*.json`. Art in `public/assets/` is original procedural work from the artist. The reference video, its extracted frames, and its audio are not part of this repository and are not used as textures.
 
 ## Commands
 

@@ -28,8 +28,8 @@ export function createHero(model: BuiltModel) {
     }
     root.position.set(h.x, bob, h.z);
     let yaw = stirring ? Math.atan2(4.62 - h.x, 3.73 - h.z) : h.heading;
-    // +120° showed the hood. −35° turns the face toward the drive-thru (screen right).
-    if (!stirring && t >= 47.8 && t < 49.47) yaw = (-12 * Math.PI) / 180;
+    // SE profile toward the drive-thru. +65° shows the back of the hood.
+    if (!stirring && t >= 47.8 && t < 49.47) yaw = (22 * Math.PI) / 180;
     root.rotation.y = yaw;
     dipSpoon(model, root, t, stirring);
   };
