@@ -272,7 +272,7 @@ export function buildLedger(): Ledger {
     }
     pending.sort((a, b) => a.tArrive - b.tArrive);
     pending.forEach((a, hand) => {
-      const release = toss.t0 + hand * 0.1;
+      const release = toss.t0 + Math.floor(hand / 2) * 0.12;
       if (a.kind === "pile") pileTakes.push({ t: pk.t0 + hand * 0.05, hand, release, window: wi });
       else if (a.pop) heroPops.push({ pop: a.pop, hand, release, window: wi });
     });

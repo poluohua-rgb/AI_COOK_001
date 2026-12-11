@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import layout from "../data/layout.json";
 import { LIGHT } from "../config";
 import { sampleCameraTarget } from "../util/track";
 
@@ -11,8 +12,8 @@ export function createLights(scene: THREE.Scene) {
   dir.shadow.mapSize.set(LIGHT.shadowMap, LIGHT.shadowMap);
   dir.shadow.bias = -0.0004;
   dir.shadow.normalBias = 0.035;
-  dir.shadow.radius = 3;
-  dir.shadow.intensity = 0.4;
+  dir.shadow.radius = 6;
+  dir.shadow.intensity = 0.28;
   const ext = LIGHT.shadowExtent;
   dir.shadow.camera.left = -ext;
   dir.shadow.camera.right = ext;
@@ -22,6 +23,16 @@ export function createLights(scene: THREE.Scene) {
   dir.shadow.camera.far = 60;
   scene.add(dir);
   scene.add(dir.target);
+
+  const pot = new THREE.PointLight(0xff9638, 4, 2.2, 2);
+  pot.position.set(4.62, 0.45, 3.73);
+  scene.add(pot);
+  for (const o of layout.objects) {
+    if (!o.id.startsWith("lantern_") || !o.pos) continue;
+    const lamp = new THREE.PointLight(0xffb050, 2.5, 2.2, 2);
+    lamp.position.set(o.pos[0], 1.15, o.pos[2]);
+    scene.add(lamp);
+  }
   return { hemi, dir };
 }
 

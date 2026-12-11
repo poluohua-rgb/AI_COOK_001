@@ -79,15 +79,15 @@ export function createCustomers(assets: Assets): Customers {
       } else {
         dummy.position.set(pose.x, pose.y, pose.z);
         dummy.rotation.set(0, pose.yaw, pose.roll);
-        dummy.scale.setScalar(pose.scale);
+        dummy.scale.setScalar(pose.scale * 0.85);
         if (pose.bubble) bubbles.push({ x: pose.x, y: pose.y + 1.5, z: pose.z, s: pose.bubble });
       }
       dummy.updateMatrix();
       for (const p of parts) p.mesh.setMatrixAt(idx, dummy.matrix);
       if (pose?.holdMug) {
-        hand.position.set(pose.x + Math.sin(pose.yaw) * 0.28, pose.y + 0.82, pose.z + Math.cos(pose.yaw) * 0.28);
+        hand.position.set(pose.x + Math.sin(pose.yaw) * 0.46, pose.y + 0.72, pose.z + Math.cos(pose.yaw) * 0.46);
         hand.rotation.set(0, pose.yaw, 0.3);
-        hand.scale.setScalar(0.5);
+        hand.scale.setScalar(0.85 * pose.scale);
       } else {
         hand.position.set(0, -20, 0);
         hand.scale.setScalar(0.0001);
@@ -149,6 +149,7 @@ function buildAgents(): Agent[] {
 
 function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; roll: number; yaw: number; scale: number; bubble: number; holdMug: boolean } | null {
   const home = slotXZ(a.i, a.k);
+  if (t >= 44 && t >= a.arrival && home.z < -1.5 && home.x > 5.2) return null;
   let x = home.x;
   let z = home.z;
   let walking = false;
@@ -170,12 +171,12 @@ function placeAgent(a: Agent, t: number): { x: number; y: number; z: number; rol
     if (shift.vanish && a.k === shift.front) {
       const p = slotXZ(a.i, 0);
       const u = shift.vanish;
-      x = p.x;
-      z = p.z - u * 1.7;
+      x = p.x - u * 2.4;
+      z = p.z + u * 0.35;
       yaw = Math.PI * Math.min(1, u * 2.4);
       yBob = Math.abs(Math.sin(u * Math.PI * 3)) * 0.1;
       holdMug = true;
-      scale = u > 0.78 ? 1 - (u - 0.78) / 0.22 : 1;
+      scale = u > 0.92 ? 1 - (u - 0.92) / 0.08 : 1;
       if (scale < 0.02) return null;
     } else {
       if (row < -0.05 || row > 12) return null;

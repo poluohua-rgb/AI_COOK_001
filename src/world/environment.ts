@@ -49,8 +49,8 @@ export function createEnvironment(assets: Assets): Environment {
 
   const snow = textureOf(assets, g.snow.texture);
   const snowMat = repeatTex(snow, 80 / g.snow.texWorldSize, 80 / g.snow.texWorldSize, "#D9DAE8");
-  snowMat.emissive = new THREE.Color("#1A2030");
-  snowMat.emissiveIntensity = 0.06;
+  snowMat.emissive = new THREE.Color("#000000");
+  snowMat.emissiveIntensity = 0;
   const snowMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), snowMat);
   snowMesh.rotation.x = -Math.PI / 2;
   snowMesh.position.y = g.snow.y;
@@ -70,17 +70,8 @@ export function createEnvironment(assets: Assets): Environment {
     box(g.roadCurb.x[0], g.roadCurb.x[1], 0, g.roadCurb.height, g.roadCurb.z[0], g.roadCurb.z[1], new THREE.MeshLambertMaterial({ color: "#E4EAF3" })),
   );
 
-  const bankW = g.snowbankFar.x[1] - g.snowbankFar.x[0];
-  const bank = new THREE.Mesh(
-    new THREE.CapsuleGeometry(bankW / 2, 70, 4, 8),
-    new THREE.MeshLambertMaterial({ color: "#DCE6F1", emissive: "#1A2030", emissiveIntensity: 0.05 }),
-  );
-  bank.rotation.z = Math.PI / 2;
-  bank.position.set((g.snowbankFar.x[0] + g.snowbankFar.x[1]) / 2, g.snowbankFar.height * 0.16, 0);
-  bank.scale.set(0.4, 1, 0.65);
-  bank.receiveShadow = true;
-  bank.castShadow = true;
-  group.add(bank);
+  const berm = new THREE.MeshLambertMaterial({ color: "#DCE5EF", emissive: "#1A2030", emissiveIntensity: 0.04 });
+  group.add(box(g.snowbankFar.x[0], g.snowbankFar.x[1], 0, 0.22, g.snowbankFar.z[0], g.snowbankFar.z[1], berm));
 
   const floor = g.woodFloor;
   const fw = floor.x[1] - floor.x[0];
@@ -125,10 +116,10 @@ export function createEnvironment(assets: Assets): Environment {
     }
     if (typeof o.scale === "number") root.scale.setScalar(o.scale);
     if (o.id === "menu_board") {
-      // Painted face is local −X. Yaw −90° turns that face toward −Z (the crowd). Tilt the top back.
+      // Layout yaw −90° points the −X face away from the camera. Add 180° so the chalkboard faces the crowd.
       root.rotation.order = "YXZ";
       const yaw = (o as { rotY?: number }).rotY;
-      root.rotation.y = typeof yaw === "number" ? yaw : -Math.PI / 2;
+      root.rotation.y = (typeof yaw === "number" ? yaw : -Math.PI / 2) + Math.PI;
       root.rotation.x = (-22 * Math.PI) / 180;
       root.position.y = 0.15;
     }

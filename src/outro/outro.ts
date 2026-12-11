@@ -16,13 +16,25 @@ export async function createOutro() {
   letters.width = W;
   letters.height = H;
   const lg = letters.getContext("2d")!;
+  const mask = document.createElement("canvas");
+  mask.width = W;
+  mask.height = H;
+  const mg = mask.getContext("2d")!;
+  const earthLayer = document.createElement("canvas");
+  earthLayer.width = W;
+  earthLayer.height = H;
+  const eg = earthLayer.getContext("2d")!;
+  const pool = document.createElement("canvas");
+  pool.width = 64;
+  pool.height = 64;
+  const pg = pool.getContext("2d")!;
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.generateMipmaps = false;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
 
-  const [snow, earth, hero, whiteout, survival, cta, pill, ios, android, disclaimer, layout] = await Promise.all([
+  const [snow, earth, hero, whiteout, survival, cta, pill, ios, android, disclaimer, torch, glow, layout] = await Promise.all([
     img("outro_snow.png"),
     img("outro_earth.png"),
     img("outro_hero.png"),
@@ -33,6 +45,8 @@ export async function createOutro() {
     img("outro_badge_ios.png"),
     img("outro_badge_android.png"),
     img("outro_disclaimer.png"),
+    img("outro_torch_flame.png"),
+    img("glow_radial.png"),
     fetch("/assets/textures/outro_logo_layout.json").then((r) => r.json() as Promise<Layout>),
   ]);
 
@@ -47,27 +61,7 @@ export async function createOutro() {
 
     const feet = heroPos(t);
     if (t >= 49.88) trench(g, feet.x, feet.y - 105);
-    if (t >= 50.33 && earth) {
-      const u = clamp((t - 50.33) / 0.27, 0, 1);
-      const e = easeOutCubic(u);
-      const ow = 330 * e;
-      const oh = 188 * e;
-      const cx = 252;
-      const cy = 240 - 105;
-      g.save();
-      g.beginPath();
-      g.ellipse(cx, cy, Math.max(1, ow / 2), Math.max(1, oh / 2), 0, 0, Math.PI * 2);
-      g.clip();
-      g.drawImage(earth, cx - ow / 2, cy - oh / 2, ow, oh);
-      const grd = g.createRadialGradient(cx, cy, Math.min(ow, oh) * 0.22, cx, cy, Math.max(ow, oh) * 0.5);
-      grd.addColorStop(0, "rgba(0,0,0,1)");
-      grd.addColorStop(0.7, "rgba(0,0,0,0.75)");
-      grd.addColorStop(1, "rgba(0,0,0,0)");
-      g.globalCompositeOperation = "destination-in";
-      g.fillStyle = grd;
-      g.fillRect(cx - ow, cy - oh, ow * 2, oh * 2);
-      g.restore();
-    }
+    if (t >= 50.33 && earth) paintEarth(g, mg, mask, eg, earthLayer, earth, t);
     const walking = t < 50.33;
     const bob = walking ? 0 : Math.sin((t - 50.33) * 1.2 * Math.PI * 2);
     const cell = walking ? Math.floor(t * 8) % 2 : bob < 0 ? 3 : 2;
@@ -78,31 +72,46 @@ export async function createOutro() {
       g.drawImage(hero, cell * cw, 0, cw, hero.height, bx, by, 28, 32);
       const fx = bx + 25.8;
       const fy = by + 4.6;
-      const flick = 0.75 + 0.25 * Math.sin(t * 10 * Math.PI * 2);
-      const glow = g.createRadialGradient(fx, fy + 4, 1, fx, fy + 4, 16);
-      glow.addColorStop(0, `rgba(255,210,120,${0.55 * flick})`);
-      glow.addColorStop(0.45, `rgba(255,140,40,${0.22 * flick})`);
-      glow.addColorStop(1, "rgba(255,120,30,0)");
-      g.fillStyle = glow;
-      g.fillRect(fx - 18, fy - 10, 36, 36);
+      const flick = 0.85 + 0.15 * Math.sin(t * 10 * Math.PI * 2);
+      if (torch) {
+        const frame = Math.floor(t * 12) % 4;
+        const dw = 14;
+        const dh = 14;
+        const ax = (32 / 64) * dw;
+        const ay = (60 / 64) * dh;
+        g.drawImage(torch, frame * 64, 0, 64, 64, fx - ax, fy - ay, dw, dh);
+      }
+      if (glow) {
+        pg.clearRect(0, 0, 64, 64);
+        pg.drawImage(glow, 0, 0, 64, 64);
+        pg.globalCompositeOperation = "source-atop";
+        pg.fillStyle = "#FFB830";
+        pg.fillRect(0, 0, 64, 64);
+        pg.globalCompositeOperation = "source-over";
+        g.save();
+        g.globalAlpha = 0.7 * flick;
+        g.drawImage(pool, fx - 16, fy - 2, 32, 22);
+        g.restore();
+      }
     }
 
     lg.clearRect(0, 0, W, H);
     paintWord(lg, whiteout, layout.whiteout, t, 50.4);
     paintWord(lg, survival, layout.survival, t, 50.48);
-    if (t >= 50.62 && t <= 50.95) {
+    if (t >= 50.65 && t <= 50.8) {
       const boxes = layout.survival.boxes;
       let tall = boxes[0];
       for (const b of boxes) if (b[3] - b[1] > tall[3] - tall[1]) tall = b;
-      const u = 1 - Math.abs(t - 50.78) / 0.16;
+      const u = 1 - Math.abs(t - 50.72) / 0.08;
       if (u > 0 && tall) {
         const cx = (tall[0] + tall[2]) / 2;
         const cy = (tall[1] + tall[3]) / 2 - 105;
-        const flash = g.createRadialGradient(cx, cy, 2, cx, cy, 34);
-        flash.addColorStop(0, `rgba(255,244,170,${0.5 * u})`);
-        flash.addColorStop(1, "rgba(255,244,170,0)");
+        const flash = g.createRadialGradient(cx, cy, 2, cx, cy, 38);
+        flash.addColorStop(0, `rgba(255,248,107,${0.95 * u})`);
+        flash.addColorStop(0.45, `rgba(255,220,70,${0.45 * u})`);
+        flash.addColorStop(1, "rgba(255,248,107,0)");
         g.fillStyle = flash;
-        g.fillRect(cx - 40, cy - 48, 80, 96);
+        g.fillRect(cx - 42, cy - 42, 84, 84);
       }
     }
     if (t >= 50.97 && t <= 51.27) {
@@ -120,7 +129,10 @@ export async function createOutro() {
 
     if (t >= 50.62 && cta) {
       const u = clamp((t - 50.62) / 0.18, 0, 1);
-      stretch(g, cta, 164, 259, 159, 17, 0.8 + 0.2 * u, u);
+      g.save();
+      g.filter = "contrast(1.35)";
+      stretch(g, cta, 164, 259, 159, 17, 0.8 + 0.2 * u, 1);
+      g.restore();
     }
     if (pill) popSprite(g, pill, t, 51.1, 114, 340, 123, 17);
     if (ios) popSprite(g, ios, t, 51.2, 246, 340, 58, 17);
@@ -157,15 +169,62 @@ function heroPos(t: number) {
 function trench(g: CanvasRenderingContext2D, x: number, y: number) {
   g.save();
   g.lineCap = "round";
-  g.shadowColor = "rgba(150,170,200,0.45)";
-  g.shadowBlur = 16;
-  g.strokeStyle = "rgba(162,175,202,0.22)";
-  g.lineWidth = 42;
+  g.lineJoin = "round";
   g.beginPath();
   g.moveTo(-20, 352 - 105);
   g.lineTo(x, y);
+  g.shadowColor = "rgba(143,162,190,0.65)";
+  g.shadowBlur = 12;
+  g.strokeStyle = "#8FA2BE";
+  g.globalAlpha = 0.55;
+  g.lineWidth = 25;
+  g.stroke();
+  g.shadowBlur = 0;
+  g.strokeStyle = "#EDF3FA";
+  g.globalAlpha = 0.75;
+  g.lineWidth = 7;
   g.stroke();
   g.restore();
+}
+
+function paintEarth(
+  g: CanvasRenderingContext2D,
+  mg: CanvasRenderingContext2D,
+  mask: HTMLCanvasElement,
+  eg: CanvasRenderingContext2D,
+  earthLayer: HTMLCanvasElement,
+  earth: HTMLImageElement,
+  t: number,
+) {
+  const u = clamp((t - 50.33) / 0.27, 0, 1);
+  const e = easeOutCubic(u);
+  const cx = 238;
+  const cy = 236 - 105;
+  const rx = Math.max(2, 148 * e);
+  const ry = Math.max(2, 104 * e);
+  mg.clearRect(0, 0, W, H);
+  mg.fillStyle = "#ffffff";
+  mg.beginPath();
+  const n = 72;
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const rip = 1 + 0.035 * Math.sin(5 * a + t * 1.4) + 0.02 * Math.sin(8 * a - 1.1);
+    const x = cx + Math.cos(a) * rx * rip;
+    const y = cy + Math.sin(a) * ry * rip;
+    if (i === 0) mg.moveTo(x, y);
+    else mg.lineTo(x, y);
+  }
+  mg.closePath();
+  mg.fill();
+  eg.setTransform(1, 0, 0, 1, 0, 0);
+  eg.clearRect(0, 0, W, H);
+  eg.drawImage(earth, cx - rx, cy - ry, rx * 2, ry * 2);
+  eg.globalCompositeOperation = "destination-in";
+  eg.filter = "blur(18px)";
+  eg.drawImage(mask, 0, 0);
+  eg.filter = "none";
+  eg.globalCompositeOperation = "source-over";
+  g.drawImage(earthLayer, 0, 0);
 }
 
 function paintWord(
@@ -186,10 +245,15 @@ function paintWord(
     const y0 = box[1] - 105;
     const bw = box[2] - box[0];
     const bh = box[3] - box[1];
+    const spin = (1 - u) * ((k % 2 === 0 ? 6 : -6) * Math.PI) / 180;
     g.save();
-    g.globalAlpha = Math.min(1, u * 1.4);
+    g.globalAlpha = 1;
     g.translate(x0 + bw / 2, y0 + bh / 2);
+    g.rotate(spin);
     g.scale(sc, sc);
+    g.shadowColor = "rgba(20,32,58,0.45)";
+    g.shadowBlur = 10;
+    g.shadowOffsetY = 8 * (1 - u);
     g.drawImage(sheet, k * cw, 0, cw, sheet.height, -bw / 2, -bh / 2, bw, bh);
     g.restore();
   });

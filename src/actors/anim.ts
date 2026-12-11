@@ -57,6 +57,37 @@ export function applyCarryArms(model: BuiltModel, kind: "bars" | "mugs" | "cash"
   }
 }
 
+const POT = new THREE.Vector3();
+const spoonHome = new WeakMap<THREE.Object3D, { parent: THREE.Object3D; pos: THREE.Vector3; rot: THREE.Euler }>();
+
+/** Park the spoon in the cauldron, orbiting the cocoa at 2.5 Hz. */
+export function dipSpoon(model: BuiltModel, root: THREE.Object3D, t: number, on: boolean) {
+  const spoon = model.joints.get("spoon");
+  if (!spoon) return;
+  if (!on) {
+    const home = spoonHome.get(spoon);
+    if (home && spoon.parent !== home.parent) {
+      home.parent.attach(spoon);
+      spoon.position.copy(home.pos);
+      spoon.rotation.copy(home.rot);
+    }
+    return;
+  }
+  if (!spoonHome.has(spoon) && spoon.parent) {
+    spoonHome.set(spoon, { parent: spoon.parent, pos: spoon.position.clone(), rot: spoon.rotation.clone() });
+  }
+  if (spoon.parent !== root) root.attach(spoon);
+  const w = t * 2.5 * Math.PI * 2;
+  const r = 0.14;
+  // Cocoa sits at y 0.76. The bowl is 0.56 below the joint, so the joint
+  // has to ride above the rim or the whole spoon stays inside the iron.
+  POT.set(4.62 + Math.cos(w) * r, 1.22, 3.73 + Math.sin(w) * r);
+  root.updateWorldMatrix(true, false);
+  root.worldToLocal(POT);
+  spoon.position.copy(POT);
+  spoon.rotation.set(-0.65, w, 0);
+}
+
 export function setSpoonVisible(model: BuiltModel, on: boolean) {
   for (const mesh of model.meshes) {
     if (mesh.name === "spoon_mesh" || mesh.name === "spoonBowl_mesh") mesh.visible = on;

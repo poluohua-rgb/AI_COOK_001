@@ -5,13 +5,13 @@ import { textureOf, type Assets } from "../assets/loader";
 export function createGlows(assets: Assets) {
   const group = new THREE.Group();
   const tex = textureOf(assets, "glow_radial.png");
-  const fire = glow(tex, 4.62, 3.73, 2.8, "#F6BF90");
+  const fire = glow(tex, 4.48, 3.9, 1.7, "#FF9638");
   const lanterns = layout.objects
     .filter((o) => o.id.startsWith("lantern_"))
     .map((o) => glow(tex, o.pos![0], o.pos![2], 2.0, "#FFCB93"));
   group.add(fire, ...lanterns);
   const update = (t: number) => {
-    const flick = 0.7 * (1 + 0.12 * Math.sin(2 * Math.PI * 11 * t) + 0.08 * Math.sin(2 * Math.PI * 17 * t + 1));
+    const flick = 0.35 * (1 + 0.08 * Math.sin(2 * Math.PI * 11 * t) + 0.05 * Math.sin(2 * Math.PI * 17 * t + 1));
     (fire.material as THREE.MeshBasicMaterial).opacity = flick;
   };
   return { group, update };

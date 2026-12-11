@@ -75,6 +75,7 @@ export function createCars(proto: BuiltModel, assets: Assets): Cars {
       const src = mesh.material as THREE.MeshLambertMaterial;
       const mat = src.clone();
       if (mesh.userData.matKey === "body") mat.color = new THREE.Color(spec.color);
+      if (mesh.userData.matKey === "headlight") mat.color = new THREE.Color("#F5F6FA");
       mesh.material = mat;
     });
     group.add(root);
@@ -107,7 +108,7 @@ export function createCars(proto: BuiltModel, assets: Assets): Cars {
       });
       const fx = Math.sin(heading);
       const fz = Math.cos(heading);
-      const nose = 1.3;
+      const nose = 0.96;
       n.lampL.position.set(x + fx * nose - Math.cos(heading) * 0.35, 0.35, z + fz * nose + Math.sin(heading) * 0.35);
       n.lampR.position.set(x + fx * nose + Math.cos(heading) * 0.35, 0.35, z + fz * nose - Math.sin(heading) * 0.35);
       n.lampL.rotation.y = heading;
@@ -124,7 +125,7 @@ function cone(tex: THREE.Texture | null) {
   const geo = new THREE.PlaneGeometry(1.8, 2.2);
   const mat = new THREE.MeshBasicMaterial({
     map: tex ?? undefined,
-    color: "#FFE891",
+    color: "#F5F6FA",
     transparent: true,
     opacity: 0.55,
     depthWrite: false,

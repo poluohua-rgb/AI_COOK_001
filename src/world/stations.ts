@@ -82,6 +82,7 @@ export function createStations(assets: Assets): Stations {
   const triggerBrackets = decal(trigger.size ?? 0.8, bracketTex, "#ffffff");
   triggerBrackets.position.y = 0.001;
   triggerRoot.add(triggerBrackets);
+  triggerRoot.visible = false;
   group.add(triggerRoot);
 
   const update = (t: number) => {
@@ -148,12 +149,15 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   src.height = S;
   const g = src.getContext("2d")!;
   g.clearRect(0, 0, S, S);
+  const iconMul = icon === "conveyor" ? 1.7 : icon === "chef" ? 1.4 : 1;
   if (icon && value > 0) {
     const icons = textureOf(assets, "pad_icons.png");
     const img = icons?.image as CanvasImageSource | undefined;
     if (img) {
       const cell = icon === "conveyor" ? 1 : 0;
-      g.drawImage(img, cell * 128, 0, 128, 128, 64, 16, 128, 96);
+      const iw = 128 * iconMul;
+      const ih = 96 * iconMul;
+      g.drawImage(img, cell * 128, 0, 128, 128, (S - iw) / 2, 8, iw, ih);
     }
   }
   const digits = textureOf(assets, "digits_atlas.png");
@@ -161,7 +165,7 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   const text = String(Math.max(0, value));
   const dw = 48;
   const dh = 64;
-  const scale = (cost >= 100 ? 0.7 : 0.55) * 2.6;
+  const scale = cost >= 100 ? 2.2 : 0.55 * 2.6 * (icon === "chef" ? 1.4 : 1);
   const gw = dw * scale;
   const gh = dh * scale;
   const rowW = text.length * gw;
@@ -172,7 +176,7 @@ function paintPad(assets: Assets, pad: Stations["pads"][number], value: number, 
   const gh2 = gh * fit;
   const cashW2 = cashW * fit;
   let x = (S - row * fit) / 2;
-  const y = S - gh2 - 16;
+  const y = (S - gh2) / 2;
   if (value > 0 && cash?.image) {
     g.drawImage(cash.image as CanvasImageSource, x, y + gh2 * 0.15, cashW2, cashW2);
     x += cashW2 + 8 * fit;

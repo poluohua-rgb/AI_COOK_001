@@ -13,10 +13,10 @@ export function createSnow(assets: Assets) {
   const flake = textureOf(assets, "snowflake.png");
   const mat = new THREE.PointsMaterial({
     map: flake ?? undefined,
-    size: 1.7,
+    size: 2.2,
     vertexColors: true,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.88,
     depthWrite: false,
     sizeAttenuation: false,
     alphaTest: 0.05,
@@ -44,16 +44,15 @@ export function createSnow(assets: Assets) {
       pos[n * 3] = x;
       pos[n * 3 + 1] = 434 - y;
       pos[n * 3 + 2] = 0;
-      const c = s.alt ? 0.92 : 1;
-      col[n * 3] = c;
-      col[n * 3 + 1] = c;
+      col[n * 3] = 1;
+      col[n * 3 + 1] = 1;
       col[n * 3 + 2] = 1;
       n++;
     }
     geo.setDrawRange(0, n);
     geo.attributes.position.needsUpdate = true;
     geo.attributes.color.needsUpdate = true;
-    mat.opacity = 0.8;
+    mat.opacity = 0.88;
   };
   return { scene, camera, update };
 }

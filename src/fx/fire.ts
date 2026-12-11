@@ -1,12 +1,19 @@
 import * as THREE from "three";
 import { textureOf, type Assets } from "../assets/loader";
 
+const FLAMES = [
+  { x: 4.22, z: 4.12, s: 1.2 },
+  { x: 4.36, z: 4.22, s: 1.4 },
+  { x: 4.5, z: 4.08, s: 1.15 },
+  { x: 4.3, z: 3.98, s: 1.05 },
+  { x: 4.46, z: 4.28, s: 1.25 },
+];
+
 export function createFire(assets: Assets) {
   const group = new THREE.Group();
   const sheet = textureOf(assets, "flame_sheet.png");
   const flames: THREE.Sprite[] = [];
-  const offsets = [0, 3, 5];
-  for (let i = 0; i < 3; i++) {
+  FLAMES.forEach((f, i) => {
     const map = sheet ? sheet.clone() : null;
     if (map) {
       map.colorSpace = THREE.SRGBColorSpace;
@@ -15,36 +22,30 @@ export function createFire(assets: Assets) {
     }
     const mat = new THREE.SpriteMaterial({
       map: map ?? undefined,
-      color: map ? "#ffffff" : "#FF8A2A",
+      color: i % 2 === 0 ? "#FFF066" : "#FF7A14",
       transparent: true,
       depthWrite: false,
+      opacity: 0.95,
       blending: THREE.AdditiveBlending,
     });
     const s = new THREE.Sprite(mat);
-    s.scale.set(0.95, 1.15, 1);
-    // SW of the pot centre so the blaze shows under the front rim, not inside the bin.
-    s.position.set(4.48 + (i - 1) * 0.16, 0.42, 3.58);
+    s.scale.set(0.72 * f.s, 1.25 * f.s, 1);
+    s.position.set(f.x, 0.55, f.z);
     s.renderOrder = 6;
+    s.userData.offset = i * 2;
+    s.userData.map = map;
     flames.push(s);
     group.add(s);
-    s.userData.offset = offsets[i];
-    s.userData.map = map;
-  }
-  const emberMat = new THREE.MeshLambertMaterial({ color: "#C94010", emissive: "#C94010", emissiveIntensity: 0.8 });
-  for (let i = 0; i < 3; i++) {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 6), emberMat);
-    log.rotation.z = Math.PI / 2;
-    log.rotation.y = (i * Math.PI) / 3;
-    log.position.set(4.5, 0.08, 3.62);
-    group.add(log);
-  }
+  });
   const update = (t: number) => {
     const frameBase = Math.floor(t * 12);
-    for (const s of flames) {
+    flames.forEach((s, i) => {
       const frame = (frameBase + (s.userData.offset as number)) % 8;
       const map = s.userData.map as THREE.Texture | null;
       if (map) map.offset.x = frame / 8;
-    }
+      const flick = 0.85 + 0.15 * Math.sin(t * 17 + i);
+      s.scale.y = 1.25 * FLAMES[i].s * flick;
+    });
   };
   return { group, update };
 }

@@ -85,6 +85,13 @@ async function collectTimes(mode) {
     }
     return out;
   }
+  if (mode.includes(",")) {
+    return mode.split(",").map((s) => {
+      const t = Number(s);
+      const name = t.toFixed(2);
+      return { name, t, file: resolve(root, "captures/probe", `${name}.png`) };
+    });
+  }
   if (mode.includes(":")) {
     const [a, b] = mode.split(":").map(Number);
     const out = [];

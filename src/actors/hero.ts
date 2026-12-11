@@ -3,7 +3,7 @@ import timeline from "../data/timeline.json";
 import { carryKind, heroAction } from "../sim/phase";
 import { sampleHero } from "../util/track";
 import { clamp, DEG } from "../util/math";
-import { applyCarryArms, applyLocomotion, poseJoint, setSpoonVisible } from "./anim";
+import { applyCarryArms, applyLocomotion, dipSpoon, poseJoint, setSpoonVisible } from "./anim";
 
 export function createHero(model: BuiltModel) {
   setSpoonVisible(model, false);
@@ -16,23 +16,22 @@ export function createHero(model: BuiltModel) {
     const bob = applyLocomotion(model, h.dist / 1.3, h.moving && action == null, h.v, armsFull, t);
     if (armsFull && action !== "stir") applyCarryArms(model, carry);
     setSpoonVisible(model, action === "stir");
-    if (action === "stir") {
-      const w = t * 2.5 * Math.PI * 2;
-      poseJoint(model, "torso", 28 * DEG, Math.sin(w) * 8 * DEG, 0);
-      poseJoint(model, "armR", -125 * DEG, Math.sin(w) * 22 * DEG, 0);
-      poseJoint(model, "armL", -50 * DEG, 16 * DEG, 0);
-      const spoon = model.joints.get("spoon");
-      const rest = model.restRot.get("spoon");
-      if (spoon && rest) {
-        spoon.rotation.set(rest.x + Math.sin(w) * 0.55, rest.y, rest.z + Math.cos(w) * 0.5);
-      }
+    const stirring = action === "stir";
+    if (stirring) {
+      poseJoint(model, "torso", 34 * DEG, 0, 0);
+      poseJoint(model, "armR", -82 * DEG, -6 * DEG, 8 * DEG);
+      poseJoint(model, "armL", -78 * DEG, 8 * DEG, -8 * DEG);
     } else if (action === "toss") {
       const flick = tossFlick(t);
       poseJoint(model, "armL", flick.left * DEG, 20 * DEG, 0);
       poseJoint(model, "armR", flick.right * DEG, -20 * DEG, 0);
     }
     root.position.set(h.x, bob, h.z);
-    root.rotation.y = action === "stir" ? Math.atan2(4.62 - h.x, 3.73 - h.z) : h.heading;
+    let yaw = stirring ? Math.atan2(4.62 - h.x, 3.73 - h.z) : h.heading;
+    // +120° showed the hood. −35° turns the face toward the drive-thru (screen right).
+    if (!stirring && t >= 47.8 && t < 49.47) yaw = (-12 * Math.PI) / 180;
+    root.rotation.y = yaw;
+    dipSpoon(model, root, t, stirring);
   };
   return { root, update };
 }

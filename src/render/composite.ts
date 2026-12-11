@@ -66,6 +66,7 @@ uniform float uOutro;
 uniform float uLinear;
 uniform float uH;
 uniform float uY0;
+uniform float uGain;
 out vec4 frag;
 ${LIN_TO_SRGB}
 void main() {
@@ -86,7 +87,7 @@ void main() {
     float dist = topBar ? (y0 - r) / max(span, 1.0) : (r - (y0 + h - 1.0)) / max(span, 1.0);
     dist = clamp(dist, 0.0, 1.0);
     float ramp = mix(1.0, 0.92, dist);
-    frag = vec4(edge * 0.37 * ramp, 1.0);
+    frag = vec4(edge * uGain * ramp, 1.0);
   }
 }
 `;
@@ -156,6 +157,7 @@ export class Composite {
         uLinear: { value: 1 },
         uH: { value: GAME_VIEW.h },
         uY0: { value: GAME_VIEW.y0 },
+        uGain: { value: 0.37 },
       },
       vertexShader: REDUCE_VS,
       fragmentShader: COMPOSE_FS,
@@ -202,6 +204,7 @@ export class Composite {
     this.composeMat.uniforms.uLinear.value = linear;
     this.composeMat.uniforms.uH.value = h;
     this.composeMat.uniforms.uY0.value = y0;
+    this.composeMat.uniforms.uGain.value = outro ? 0.92 : 0.37;
     renderer.setRenderTarget(null);
     renderer.setViewport(0, 0, CANVAS_W, CANVAS_H);
     renderer.setScissorTest(false);

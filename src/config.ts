@@ -18,16 +18,16 @@ export const CAM_Y = 28.2843;
 export const CAM_OFFSET = 20;
 
 /**
- * Hemisphere is about 2.6× the written 1.15 so shadowed vertical faces
- * (fence, crate, mug) are not stuck near half albedo. Sun is trimmed so
- * the lit floor stays in the #DC9E74–#F5BB92 band.
+ * Cool daylight the albedo pass was painted for. Hemisphere-dominant so faces
+ * turned away from the sun stay bright and shadows stay soft. Sun sits at
+ * (target + 6, 24, target − 2.6).
  */
 export const LIGHT = {
-  hemiIntensity: 2.7,
-  hemiSky: 0xffe6c8,
-  hemiGround: 0xf2c094,
-  dirIntensity: 1.35,
-  dirColor: 0xfff1d8,
+  hemiIntensity: 2.9,
+  hemiSky: 0xEAEEF8,
+  hemiGround: 0xccd0dc,
+  dirIntensity: 0.85,
+  dirColor: 0xf2f6ff,
   shadowMap: 2048,
   shadowExtent: 11,
 };

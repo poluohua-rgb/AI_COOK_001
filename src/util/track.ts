@@ -68,10 +68,12 @@ const kin = kinematics(hero.x, hero.z);
 const lean = leanFromAcc(kin.acc);
 
 /**
- * Screen residual after the shorter hood (about 14 px lower than the reference
- * crown when the feet already sit on the pad). Positive screen-y means the
- * build crown is too low, so the hero is nudged back from the camera.
+ * Lateral correction from the round-2 stops, plus a constant lift. Crown and
+ * feet were both about 14 px too low (the hood is not short). +0.258 x and
+ * −0.260 z raises the figure ~14 px with almost no horizontal shift.
+ * Camera landmarks already sit on the reference, so the camera track is unchanged.
  */
+const HERO_LIFT = { x: 0.258, z: -0.26 };
 const HERO_NUDGE: [number, number, number][] = [
   [0, 0, 0],
   [2.2, -0.433, 0.488],
@@ -80,6 +82,9 @@ const HERO_NUDGE: [number, number, number][] = [
   [24.2, 0.319, -0.087],
   [32, -0.414, 0.47],
   [41, -0.285, 0.157],
+  // At 42 s he was standing on belt 1. Screen-left and slightly up puts him on the planks.
+  [42, -0.38, 0.09],
+  [44, -0.06, 0.06],
   [48.4, 0.337, -0.105],
   [49.5, 0.337, -0.105],
 ];
@@ -106,8 +111,8 @@ export function sampleHero(t: number): HeroSample {
   const i = Math.min(max, Math.round(f));
   const n = heroNudge(t);
   return {
-    x: sampleArray(hero.x, f) + n.x,
-    z: sampleArray(hero.z, f) + n.z,
+    x: sampleArray(hero.x, f) + n.x + HERO_LIFT.x,
+    z: sampleArray(hero.z, f) + n.z + HERO_LIFT.z,
     heading: sampleAngle(hero.heading, f),
     moving: hero.moving[i] === 1,
     v: sampleArray(kin.v, f),
