@@ -1,0 +1,862 @@
+{
+ "name": "hero",
+ "version": 1,
+ "height": 1.78,
+ "width": 1.04,
+ "forward": "+Z",
+ "textures": {
+  "atlas": "hero_atlas.png"
+ },
+ "materials": {
+  "parka": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "skin": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "fur": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "leather": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "wood": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "eyes": {
+   "color": "#1E1412"
+  }
+ },
+ "parts": [
+  {
+   "id": "hips",
+   "prim": "box",
+   "args": {
+    "w": 0.01,
+    "h": 0.01,
+    "d": 0.01
+   },
+   "pos": [
+    0.0,
+    0.36,
+    0.0
+   ],
+   "visible": false
+  },
+  {
+   "id": "legL",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.15,
+    "rBottom": 0.14,
+    "h": 0.26,
+    "seg": 12
+   },
+   "pos": [
+    -0.2,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.13,
+    0.0
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     512,
+     640,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "bootL",
+   "parent": "legL",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.26,
+    "h": 0.14,
+    "d": 0.36,
+    "r": 0.05
+   },
+   "pos": [
+    0.0,
+    -0.29,
+    0.04
+   ],
+   "mat": "leather",
+   "uv": {
+    "px": [
+     0,
+     768,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "legR",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.15,
+    "rBottom": 0.14,
+    "h": 0.26,
+    "seg": 12
+   },
+   "pos": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.13,
+    0.0
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     512,
+     640,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "bootR",
+   "parent": "legR",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.26,
+    "h": 0.14,
+    "d": 0.36,
+    "r": 0.05
+   },
+   "pos": [
+    0.0,
+    -0.29,
+    0.04
+   ],
+   "mat": "leather",
+   "uv": {
+    "px": [
+     0,
+     768,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "torso",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.38,
+    "rBottom": 0.45,
+    "h": 0.74,
+    "seg": 16
+   },
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    0.37,
+    0.0
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     512,
+     256,
+     512,
+     256
+    ],
+    "cap": [
+     0,
+     512,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "hem",
+   "parent": "torso",
+   "prim": "torus",
+   "args": {
+    "R": 0.44,
+    "r": 0.07,
+    "seg": 16
+   },
+   "pos": [
+    0.0,
+    0.04,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "shoulderFur",
+   "parent": "torso",
+   "prim": "torus",
+   "args": {
+    "R": 0.34,
+    "r": 0.08,
+    "seg": 14
+   },
+   "pos": [
+    0.0,
+    0.74,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "harnessBuckle",
+   "parent": "torso",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.14,
+    "h": 0.12,
+    "d": 0.05,
+    "r": 0.02
+   },
+   "pos": [
+    0.0,
+    0.27,
+    -0.43
+   ],
+   "mat": "leather",
+   "uv": {
+    "px": [
+     0,
+     768,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "parent": "torso",
+   "prim": "box",
+   "args": {
+    "w": 0.01,
+    "h": 0.01,
+    "d": 0.01
+   },
+   "pos": [
+    0.0,
+    1.06,
+    0.0
+   ],
+   "visible": false
+  },
+  {
+   "id": "hood",
+   "parent": "head",
+   "prim": "sphere",
+   "args": {
+    "r": 0.36,
+    "wSeg": 16,
+    "hSeg": 12
+   },
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.85
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     512,
+     0,
+     512,
+     256
+    ]
+   }
+  },
+  {
+   "id": "face",
+   "parent": "head",
+   "prim": "sphere",
+   "args": {
+    "r": 0.25,
+    "wSeg": 14,
+    "hSeg": 10
+   },
+   "pos": [
+    0.0,
+    -0.02,
+    0.18
+   ],
+   "scale": [
+    1.0,
+    1.05,
+    0.7
+   ],
+   "mat": "skin",
+   "uv": {
+    "px": [
+     0,
+     0,
+     512,
+     512
+    ]
+   }
+  },
+  {
+   "id": "hoodRim",
+   "parent": "head",
+   "prim": "torus",
+   "args": {
+    "R": 0.27,
+    "r": 0.07,
+    "seg": 14
+   },
+   "pos": [
+    0.0,
+    0.0,
+    0.22
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "nose",
+   "parent": "head",
+   "prim": "sphere",
+   "args": {
+    "r": 0.05,
+    "wSeg": 8,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    -0.035,
+    0.355
+   ],
+   "mat": "skin",
+   "uv": {
+    "px": [
+     768,
+     512,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "beard",
+   "parent": "head",
+   "prim": "sphere",
+   "args": {
+    "r": 0.2,
+    "wSeg": 14,
+    "hSeg": 10
+   },
+   "pos": [
+    0.0,
+    -0.2,
+    0.26
+   ],
+   "scale": [
+    1.1,
+    1.25,
+    0.65
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     256,
+     768,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "moustache",
+   "parent": "head",
+   "prim": "capsule",
+   "args": {
+    "r": 0.045,
+    "len": 0.18,
+    "seg": 8
+   },
+   "pos": [
+    0.0,
+    -0.085,
+    0.35
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "browL",
+   "parent": "head",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.12,
+    "h": 0.045,
+    "d": 0.06,
+    "r": 0.02
+   },
+   "pos": [
+    -0.085,
+    0.065,
+    0.335
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "beardForkL",
+   "parent": "head",
+   "prim": "cone",
+   "args": {
+    "r": 0.07,
+    "h": 0.16,
+    "seg": 8
+   },
+   "pos": [
+    -0.06,
+    -0.44,
+    0.28
+   ],
+   "rot": [
+    180.0,
+    0.0,
+    12.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "browR",
+   "parent": "head",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.12,
+    "h": 0.045,
+    "d": 0.06,
+    "r": 0.02
+   },
+   "pos": [
+    0.085,
+    0.065,
+    0.335
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "beardForkR",
+   "parent": "head",
+   "prim": "cone",
+   "args": {
+    "r": 0.07,
+    "h": 0.16,
+    "seg": 8
+   },
+   "pos": [
+    0.06,
+    -0.44,
+    0.28
+   ],
+   "rot": [
+    180.0,
+    0.0,
+    -12.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "armL",
+   "parent": "torso",
+   "prim": "capsule",
+   "args": {
+    "r": 0.12,
+    "len": 0.34,
+    "seg": 8
+   },
+   "pos": [
+    -0.39,
+    0.66,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.22,
+    0.0
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     0,
+     512,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "cuffL",
+   "parent": "armL",
+   "prim": "torus",
+   "args": {
+    "R": 0.1,
+    "r": 0.04,
+    "seg": 12
+   },
+   "pos": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "mittL",
+   "parent": "armL",
+   "prim": "sphere",
+   "args": {
+    "r": 0.11,
+    "wSeg": 8,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    -0.5,
+    0.02
+   ],
+   "mat": "leather",
+   "uv": {
+    "px": [
+     0,
+     768,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "armR",
+   "parent": "torso",
+   "prim": "capsule",
+   "args": {
+    "r": 0.12,
+    "len": 0.34,
+    "seg": 8
+   },
+   "pos": [
+    0.39,
+    0.66,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.22,
+    0.0
+   ],
+   "mat": "parka",
+   "uv": {
+    "px": [
+     0,
+     512,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "cuffR",
+   "parent": "armR",
+   "prim": "torus",
+   "args": {
+    "R": 0.1,
+    "r": 0.04,
+    "seg": 12
+   },
+   "pos": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "fur",
+   "uv": {
+    "px": [
+     0,
+     640,
+     512,
+     128
+    ]
+   }
+  },
+  {
+   "id": "mittR",
+   "parent": "armR",
+   "prim": "sphere",
+   "args": {
+    "r": 0.11,
+    "wSeg": 8,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    -0.5,
+    0.02
+   ],
+   "mat": "leather",
+   "uv": {
+    "px": [
+     0,
+     768,
+     256,
+     128
+    ]
+   }
+  },
+  {
+   "id": "spoon",
+   "parent": "armR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.025,
+    "rBottom": 0.025,
+    "h": 0.75,
+    "seg": 8
+   },
+   "pos": [
+    0.0,
+    -0.5,
+    0.02
+   ],
+   "pivot": [
+    0.0,
+    -0.27,
+    0.0
+   ],
+   "rot": [
+    -50.0,
+    0.0,
+    0.0
+   ],
+   "mat": "wood",
+   "uv": {
+    "px": [
+     512,
+     512,
+     256,
+     128
+    ]
+   },
+   "visible": false
+  },
+  {
+   "id": "spoonBowl",
+   "parent": "spoon",
+   "prim": "sphere",
+   "args": {
+    "r": 0.07,
+    "wSeg": 10,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    -0.63,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.5,
+    1.0
+   ],
+   "mat": "wood",
+   "uv": {
+    "px": [
+     512,
+     512,
+     256,
+     128
+    ]
+   },
+   "visible": false
+  }
+ ],
+ "sockets": {
+  "carry": {
+   "parent": "hips",
+   "pos": [
+    0,
+    0.59,
+    0.42
+   ]
+  },
+  "handL": {
+   "parent": "hips",
+   "pos": [
+    -0.42,
+    0.49,
+    0.3
+   ]
+  },
+  "handR": {
+   "parent": "hips",
+   "pos": [
+    0.42,
+    0.49,
+    0.3
+   ]
+  },
+  "spoon": {
+   "parent": "armR",
+   "pos": [
+    0,
+    -0.5,
+    0.02
+   ]
+  }
+ },
+ "notes": "head is an invisible joint; the hood sphere is pushed back and flattened so the face shows. spoon (joint at the right mitt, rest pitch -50 deg) and its bowl are hidden until stirring.",
+ "bounds": {
+  "min": [
+   -0.53,
+   0.0,
+   -0.51
+  ],
+  "max": [
+   0.53,
+   1.78,
+   0.555
+  ]
+ },
+ "vertexEstimate": 2868
+}

@@ -1,0 +1,88 @@
+{
+ "name": "bill",
+ "version": 1,
+ "height": 0.12,
+ "width": 0.5,
+ "forward": "+Z",
+ "textures": {
+  "bill": "bill.png"
+ },
+ "materials": {
+  "bill": {
+   "map": "bill",
+   "color": "#FFFFFF",
+   "emissive": "#73FF08",
+   "emissiveIntensity": 0.25
+  }
+ },
+ "parts": [
+  {
+   "id": "bill",
+   "prim": "box",
+   "args": {
+    "w": 0.5,
+    "h": 0.12,
+    "d": 0.62
+   },
+   "pos": [
+    0.0,
+    0.06,
+    0.0
+   ],
+   "mat": "bill",
+   "uv": {
+    "faces": {
+     "py": [
+      0,
+      0,
+      256,
+      192
+     ],
+     "ny": [
+      0,
+      0,
+      256,
+      192
+     ],
+     "px": [
+      0,
+      192,
+      256,
+      64
+     ],
+     "nx": [
+      0,
+      192,
+      256,
+      64
+     ],
+     "pz": [
+      0,
+      192,
+      256,
+      64
+     ],
+     "nz": [
+      0,
+      192,
+      256,
+      64
+     ]
+    }
+   }
+  }
+ ],
+ "bounds": {
+  "min": [
+   -0.25,
+   0.0,
+   -0.31
+  ],
+  "max": [
+   0.25,
+   0.12,
+   0.31
+  ]
+ },
+ "vertexEstimate": 24
+}

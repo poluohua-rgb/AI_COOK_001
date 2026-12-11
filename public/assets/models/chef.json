@@ -1,0 +1,493 @@
+{
+ "name": "chef",
+ "version": 1,
+ "height": 1.86,
+ "width": 0.7,
+ "forward": "+Z",
+ "textures": {
+  "atlas": "chef_atlas.png"
+ },
+ "materials": {
+  "cloth": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "skin": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "hair": {
+   "color": "#3A2620"
+  },
+  "wood": {
+   "color": "#A86E45"
+  }
+ },
+ "parts": [
+  {
+   "id": "hips",
+   "prim": "box",
+   "args": {
+    "w": 0.01,
+    "h": 0.01,
+    "d": 0.01
+   },
+   "pos": [
+    0.0,
+    0.32,
+    0.0
+   ],
+   "visible": false
+  },
+  {
+   "id": "legL",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.11,
+    "rBottom": 0.11,
+    "h": 0.28,
+    "seg": 10
+   },
+   "pos": [
+    -0.13,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.14,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     256,
+     256,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "shoeL",
+   "parent": "legL",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.18,
+    "h": 0.1,
+    "d": 0.28,
+    "r": 0.04
+   },
+   "pos": [
+    0.0,
+    -0.27,
+    0.04
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     384,
+     256,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "legR",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.11,
+    "rBottom": 0.11,
+    "h": 0.28,
+    "seg": 10
+   },
+   "pos": [
+    0.13,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.14,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     256,
+     256,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "shoeR",
+   "parent": "legR",
+   "prim": "roundBox",
+   "args": {
+    "w": 0.18,
+    "h": 0.1,
+    "d": 0.28,
+    "r": 0.04
+   },
+   "pos": [
+    0.0,
+    -0.27,
+    0.04
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     384,
+     256,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "torso",
+   "parent": "hips",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.27,
+    "rBottom": 0.31,
+    "h": 0.66,
+    "seg": 16
+   },
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    0.33,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     256,
+     0,
+     256,
+     256
+    ],
+    "cap": [
+     256,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "apron",
+   "parent": "torso",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.315,
+    "rBottom": 0.315,
+    "h": 0.4,
+    "seg": 10,
+    "open": true,
+    "arc": 120
+   },
+   "pos": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     256,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "parent": "torso",
+   "prim": "sphere",
+   "args": {
+    "r": 0.22,
+    "wSeg": 16,
+    "hSeg": 12
+   },
+   "pos": [
+    0.0,
+    0.88,
+    0.0
+   ],
+   "mat": "skin",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "moustache",
+   "parent": "head",
+   "prim": "capsule",
+   "args": {
+    "r": 0.035,
+    "len": 0.16,
+    "seg": 8
+   },
+   "pos": [
+    0.0,
+    -0.05,
+    0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "hair"
+  },
+  {
+   "id": "toqueBand",
+   "parent": "head",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.2,
+    "rBottom": 0.2,
+    "h": 0.12,
+    "seg": 16
+   },
+   "pos": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     0,
+     256,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "toquePuff",
+   "parent": "head",
+   "prim": "sphere",
+   "args": {
+    "r": 0.25,
+    "wSeg": 16,
+    "hSeg": 10
+   },
+   "pos": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.85,
+    1.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     0,
+     256,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "armL",
+   "parent": "torso",
+   "prim": "capsule",
+   "args": {
+    "r": 0.09,
+    "len": 0.32,
+    "seg": 8
+   },
+   "pos": [
+    -0.26,
+    0.58,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     384,
+     448,
+     128,
+     64
+    ]
+   }
+  },
+  {
+   "id": "handL",
+   "parent": "armL",
+   "prim": "sphere",
+   "args": {
+    "r": 0.08,
+    "wSeg": 10,
+    "hSeg": 8
+   },
+   "pos": [
+    0.0,
+    -0.42,
+    0.0
+   ],
+   "mat": "skin",
+   "uv": {
+    "px": [
+     384,
+     384,
+     128,
+     64
+    ]
+   }
+  },
+  {
+   "id": "armR",
+   "parent": "torso",
+   "prim": "capsule",
+   "args": {
+    "r": 0.09,
+    "len": 0.32,
+    "seg": 8
+   },
+   "pos": [
+    0.26,
+    0.58,
+    0.0
+   ],
+   "pivot": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "mat": "cloth",
+   "uv": {
+    "px": [
+     384,
+     448,
+     128,
+     64
+    ]
+   }
+  },
+  {
+   "id": "handR",
+   "parent": "armR",
+   "prim": "sphere",
+   "args": {
+    "r": 0.08,
+    "wSeg": 10,
+    "hSeg": 8
+   },
+   "pos": [
+    0.0,
+    -0.42,
+    0.0
+   ],
+   "mat": "skin",
+   "uv": {
+    "px": [
+     384,
+     384,
+     128,
+     64
+    ]
+   }
+  },
+  {
+   "id": "spoon",
+   "parent": "armR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.025,
+    "rBottom": 0.025,
+    "h": 0.75,
+    "seg": 8
+   },
+   "pos": [
+    0.0,
+    -0.42,
+    0.02
+   ],
+   "pivot": [
+    0.0,
+    -0.27,
+    0.0
+   ],
+   "rot": [
+    -50.0,
+    0.0,
+    0.0
+   ],
+   "mat": "wood"
+  },
+  {
+   "id": "spoonBowl",
+   "parent": "spoon",
+   "prim": "sphere",
+   "args": {
+    "r": 0.07,
+    "wSeg": 10,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    -0.63,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.5,
+    1.0
+   ],
+   "mat": "wood"
+  }
+ ],
+ "sockets": {
+  "spoon": {
+   "parent": "armR",
+   "pos": [
+    0,
+    -0.42,
+    0.02
+   ]
+  }
+ },
+ "notes": "apron uses cylinder arg arc = 120 (degrees, centred on +Z). The spoon joint sits at the right hand with a rest pitch of -50 deg and is always visible.",
+ "bounds": {
+  "min": [
+   -0.35,
+   -0.0,
+   -0.31
+  ],
+  "max": [
+   0.35,
+   1.862,
+   0.555
+  ]
+ },
+ "vertexEstimate": 1655
+}

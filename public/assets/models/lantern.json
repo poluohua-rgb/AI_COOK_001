@@ -1,0 +1,229 @@
+{
+ "name": "lantern",
+ "version": 1,
+ "height": 0.82,
+ "width": 0.34,
+ "forward": "+Z",
+ "notes": "Built to the manifest part list. Its 4-sided cap (r 0.24, rot y 45) and bands make the lantern 0.34 wide along X, not the 0.43 in the size column (0.43 is roughly the cap diagonal).",
+ "textures": {
+  "trim": "wood_trim.png",
+  "glass": "lantern_glass.png"
+ },
+ "materials": {
+  "wood": {
+   "map": "trim",
+   "color": "#FFFFFF"
+  },
+  "frame": {
+   "color": "#AF6F51"
+  },
+  "glass": {
+   "map": "glass",
+   "color": "#FFFFFF",
+   "emissive": "#FFCB93",
+   "emissiveIntensity": 1.0
+  }
+ },
+ "parts": [
+  {
+   "id": "pedestal",
+   "prim": "box",
+   "args": {
+    "w": 0.3,
+    "h": 0.06,
+    "d": 0.3
+   },
+   "pos": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "mat": "wood",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "glass",
+   "prim": "box",
+   "args": {
+    "w": 0.26,
+    "h": 0.36,
+    "d": 0.26
+   },
+   "pos": [
+    0.0,
+    0.27,
+    0.0
+   ],
+   "mat": "glass",
+   "uv": {
+    "px": [
+     0,
+     0,
+     64,
+     64
+    ]
+   },
+   "castShadow": false
+  },
+  {
+   "id": "cap",
+   "prim": "cone",
+   "args": {
+    "r": 0.24,
+    "h": 0.16,
+    "seg": 4
+   },
+   "pos": [
+    0.0,
+    0.58,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "finial",
+   "prim": "sphere",
+   "args": {
+    "r": 0.04,
+    "wSeg": 8,
+    "hSeg": 6
+   },
+   "pos": [
+    0.0,
+    0.67,
+    0.0
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "ring",
+   "prim": "torus",
+   "args": {
+    "R": 0.05,
+    "r": 0.015,
+    "seg": 12
+   },
+   "pos": [
+    0.0,
+    0.74,
+    0.0
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "post0",
+   "prim": "box",
+   "args": {
+    "w": 0.04,
+    "h": 0.42,
+    "d": 0.04
+   },
+   "pos": [
+    -0.15,
+    0.27,
+    -0.15
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "post1",
+   "prim": "box",
+   "args": {
+    "w": 0.04,
+    "h": 0.42,
+    "d": 0.04
+   },
+   "pos": [
+    0.15,
+    0.27,
+    -0.15
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "post2",
+   "prim": "box",
+   "args": {
+    "w": 0.04,
+    "h": 0.42,
+    "d": 0.04
+   },
+   "pos": [
+    -0.15,
+    0.27,
+    0.15
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "post3",
+   "prim": "box",
+   "args": {
+    "w": 0.04,
+    "h": 0.42,
+    "d": 0.04
+   },
+   "pos": [
+    0.15,
+    0.27,
+    0.15
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "band0",
+   "prim": "box",
+   "args": {
+    "w": 0.32,
+    "h": 0.03,
+    "d": 0.32
+   },
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "band1",
+   "prim": "box",
+   "args": {
+    "w": 0.32,
+    "h": 0.03,
+    "d": 0.32
+   },
+   "pos": [
+    0.0,
+    0.47,
+    0.0
+   ],
+   "mat": "frame"
+  }
+ ],
+ "bounds": {
+  "min": [
+   -0.17,
+   0.0,
+   -0.17
+  ],
+  "max": [
+   0.17,
+   0.805,
+   0.17
+  ]
+ },
+ "vertexEstimate": 391
+}

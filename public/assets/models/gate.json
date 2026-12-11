@@ -1,0 +1,239 @@
+{
+ "name": "gate",
+ "version": 1,
+ "height": 0.8,
+ "width": 2.3,
+ "forward": "+Z",
+ "textures": {
+  "panel": "gate_panel.png"
+ },
+ "materials": {
+  "panel": {
+   "map": "panel",
+   "color": "#FFFFFF"
+  },
+  "trim": {
+   "color": "#C68F80"
+  }
+ },
+ "parts": [
+  {
+   "id": "panelL",
+   "prim": "box",
+   "args": {
+    "w": 1.1,
+    "h": 0.62,
+    "d": 0.08
+   },
+   "pos": [
+    -0.575,
+    0.31,
+    0.0
+   ],
+   "mat": "panel",
+   "uv": {
+    "faces": {
+     "pz": [
+      0,
+      0,
+      256,
+      256
+     ],
+     "nz": [
+      0,
+      0,
+      256,
+      256
+     ],
+     "px": [
+      0,
+      40,
+      20,
+      216
+     ],
+     "nx": [
+      0,
+      40,
+      20,
+      216
+     ],
+     "py": [
+      0,
+      0,
+      256,
+      20
+     ],
+     "ny": [
+      0,
+      236,
+      256,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "id": "archL",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.55,
+    "rBottom": 0.55,
+    "h": 0.07,
+    "seg": 20
+   },
+   "pos": [
+    -0.575,
+    0.62,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.33
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "archTrimL",
+   "prim": "torus",
+   "args": {
+    "R": 0.55,
+    "r": 0.045,
+    "arc": 180,
+    "seg": 16
+   },
+   "pos": [
+    -0.575,
+    0.62,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.33,
+    1.0
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "panelR",
+   "prim": "box",
+   "args": {
+    "w": 1.1,
+    "h": 0.62,
+    "d": 0.08
+   },
+   "pos": [
+    0.575,
+    0.31,
+    0.0
+   ],
+   "mat": "panel",
+   "uv": {
+    "faces": {
+     "pz": [
+      0,
+      0,
+      256,
+      256
+     ],
+     "nz": [
+      0,
+      0,
+      256,
+      256
+     ],
+     "px": [
+      0,
+      40,
+      20,
+      216
+     ],
+     "nx": [
+      0,
+      40,
+      20,
+      216
+     ],
+     "py": [
+      0,
+      0,
+      256,
+      20
+     ],
+     "ny": [
+      0,
+      236,
+      256,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "id": "archR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.55,
+    "rBottom": 0.55,
+    "h": 0.07,
+    "seg": 20
+   },
+   "pos": [
+    0.575,
+    0.62,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    0.33
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "archTrimR",
+   "prim": "torus",
+   "args": {
+    "R": 0.55,
+    "r": 0.045,
+    "arc": 180,
+    "seg": 16
+   },
+   "pos": [
+    0.575,
+    0.62,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.33,
+    1.0
+   ],
+   "mat": "trim"
+  }
+ ],
+ "notes": "Panels span local X (2.3 wide). Rotate 90 deg about Y to run along Z on the SW fence line.",
+ "bounds": {
+  "min": [
+   -1.17,
+   0.0,
+   -0.045
+  ],
+  "max": [
+   1.17,
+   0.816,
+   0.045
+  ]
+ },
+ "vertexEstimate": 602
+}

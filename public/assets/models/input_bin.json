@@ -1,0 +1,106 @@
+{
+ "name": "input_bin",
+ "version": 1,
+ "height": 0.35,
+ "width": 1.0,
+ "forward": "+Z",
+ "textures": {},
+ "materials": {
+  "interior": {
+   "color": "#ECA679"
+  },
+  "trim": {
+   "color": "#F8BD84"
+  }
+ },
+ "parts": [
+  {
+   "id": "floor",
+   "prim": "box",
+   "args": {
+    "w": 1.0,
+    "h": 0.04,
+    "d": 1.0
+   },
+   "pos": [
+    0.0,
+    0.02,
+    0.0
+   ],
+   "mat": "interior"
+  },
+  {
+   "id": "wallN",
+   "prim": "box",
+   "args": {
+    "w": 1.0,
+    "h": 0.35,
+    "d": 0.1
+   },
+   "pos": [
+    0.0,
+    0.175,
+    -0.45
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "wallS",
+   "prim": "box",
+   "args": {
+    "w": 1.0,
+    "h": 0.35,
+    "d": 0.1
+   },
+   "pos": [
+    0.0,
+    0.175,
+    0.45
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "wallW",
+   "prim": "box",
+   "args": {
+    "w": 0.1,
+    "h": 0.35,
+    "d": 0.8
+   },
+   "pos": [
+    -0.45,
+    0.175,
+    0.0
+   ],
+   "mat": "trim"
+  },
+  {
+   "id": "wallE",
+   "prim": "box",
+   "args": {
+    "w": 0.1,
+    "h": 0.35,
+    "d": 0.8
+   },
+   "pos": [
+    0.45,
+    0.175,
+    0.0
+   ],
+   "mat": "trim"
+  }
+ ],
+ "bounds": {
+  "min": [
+   -0.5,
+   0.0,
+   -0.5
+  ],
+  "max": [
+   0.5,
+   0.35,
+   0.5
+  ]
+ },
+ "vertexEstimate": 120
+}

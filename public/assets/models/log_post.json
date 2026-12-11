@@ -1,0 +1,92 @@
+{
+ "name": "log_post",
+ "version": 1,
+ "height": 0.95,
+ "width": 0.342,
+ "forward": "+Z",
+ "textures": {
+  "bark": "log_bark.png",
+  "top": "log_top.png"
+ },
+ "materials": {
+  "bark": {
+   "map": "bark",
+   "color": "#FFFFFF"
+  },
+  "top": {
+   "map": "top",
+   "color": "#FFFFFF"
+  }
+ },
+ "parts": [
+  {
+   "id": "log",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.18,
+    "rBottom": 0.18,
+    "h": 0.95,
+    "seg": 10,
+    "open": true
+   },
+   "pos": [
+    0.0,
+    0.475,
+    0.0
+   ],
+   "mat": "bark",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "id": "cap",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.18,
+    "rBottom": 0.18,
+    "h": 0.01,
+    "seg": 10
+   },
+   "pos": [
+    0.0,
+    0.945,
+    0.0
+   ],
+   "mat": "top",
+   "uv": {
+    "px": [
+     0,
+     0,
+     8,
+     8
+    ],
+    "cap": [
+     0,
+     0,
+     128,
+     128
+    ]
+   }
+  }
+ ],
+ "notes": "Two parts because the side and the cap use different textures. Jitter by scaling the whole model.",
+ "bounds": {
+  "min": [
+   -0.171,
+   0.0,
+   -0.18
+  ],
+  "max": [
+   0.171,
+   0.95,
+   0.18
+  ]
+ },
+ "vertexEstimate": 86
+}

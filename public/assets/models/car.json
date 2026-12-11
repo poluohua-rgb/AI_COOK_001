@@ -1,0 +1,420 @@
+{
+ "name": "car",
+ "version": 1,
+ "height": 1.2,
+ "width": 1.4,
+ "length": 2.6,
+ "forward": "+Z",
+ "textures": {
+  "atlas": "car_atlas.png"
+ },
+ "materials": {
+  "body": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "snow": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "wheel": {
+   "map": "atlas",
+   "color": "#FFFFFF"
+  },
+  "headlight": {
+   "color": "#FFE891",
+   "emissive": "#FFE891",
+   "emissiveIntensity": 1.0,
+   "type": "basic"
+  }
+ },
+ "tints": {
+  "ice": "#D0DBF5",
+  "mint": "#7CB8C6",
+  "orange": "#A46752",
+  "white": "#E6EAF3"
+ },
+ "parts": [
+  {
+   "id": "lower",
+   "prim": "roundBox",
+   "args": {
+    "w": 1.4,
+    "h": 0.5,
+    "d": 2.6,
+    "r": 0.08
+   },
+   "pos": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "mat": "body",
+   "uv": {
+    "faces": {
+     "px": [
+      0,
+      0,
+      512,
+      128
+     ],
+     "nx": [
+      0,
+      0,
+      512,
+      128
+     ],
+     "pz": [
+      0,
+      256,
+      256,
+      128
+     ],
+     "nz": [
+      256,
+      256,
+      256,
+      128
+     ],
+     "py": [
+      256,
+      384,
+      128,
+      128
+     ],
+     "ny": [
+      384,
+      384,
+      128,
+      128
+     ]
+    }
+   }
+  },
+  {
+   "id": "cabin",
+   "prim": "roundBox",
+   "args": {
+    "w": 1.24,
+    "h": 0.45,
+    "d": 1.3,
+    "r": 0.1
+   },
+   "pos": [
+    0.0,
+    0.92,
+    -0.15
+   ],
+   "mat": "body",
+   "uv": {
+    "faces": {
+     "px": [
+      0,
+      128,
+      288,
+      128
+     ],
+     "nx": [
+      0,
+      128,
+      288,
+      128
+     ],
+     "pz": [
+      288,
+      128,
+      112,
+      128
+     ],
+     "nz": [
+      400,
+      128,
+      112,
+      128
+     ],
+     "py": [
+      256,
+      384,
+      128,
+      128
+     ],
+     "ny": [
+      384,
+      384,
+      128,
+      128
+     ]
+    }
+   }
+  },
+  {
+   "id": "roofSnow",
+   "prim": "roundBox",
+   "args": {
+    "w": 1.28,
+    "h": 0.09,
+    "d": 1.34,
+    "r": 0.04
+   },
+   "pos": [
+    0.0,
+    1.155,
+    -0.15
+   ],
+   "mat": "snow",
+   "uv": {
+    "px": [
+     128,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "hoodSnow",
+   "prim": "roundBox",
+   "args": {
+    "w": 1.2,
+    "h": 0.05,
+    "d": 0.55,
+    "r": 0.03
+   },
+   "pos": [
+    0.0,
+    0.71,
+    0.95
+   ],
+   "mat": "snow",
+   "uv": {
+    "px": [
+     128,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "wheelFL",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.25,
+    "rBottom": 0.25,
+    "h": 0.18,
+    "seg": 14
+   },
+   "pos": [
+    -0.61,
+    0.25,
+    0.85
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "wheel",
+   "uv": {
+    "px": [
+     0,
+     384,
+     128,
+     12
+    ],
+    "cap": [
+     0,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "wheelFR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.25,
+    "rBottom": 0.25,
+    "h": 0.18,
+    "seg": 14
+   },
+   "pos": [
+    0.61,
+    0.25,
+    0.85
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "wheel",
+   "uv": {
+    "px": [
+     0,
+     384,
+     128,
+     12
+    ],
+    "cap": [
+     0,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "wheelRL",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.25,
+    "rBottom": 0.25,
+    "h": 0.18,
+    "seg": 14
+   },
+   "pos": [
+    -0.61,
+    0.25,
+    -0.85
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "wheel",
+   "uv": {
+    "px": [
+     0,
+     384,
+     128,
+     12
+    ],
+    "cap": [
+     0,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "wheelRR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.25,
+    "rBottom": 0.25,
+    "h": 0.18,
+    "seg": 14
+   },
+   "pos": [
+    0.61,
+    0.25,
+    -0.85
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "mat": "wheel",
+   "uv": {
+    "px": [
+     0,
+     384,
+     128,
+     12
+    ],
+    "cap": [
+     0,
+     384,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "headL",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.09,
+    "rBottom": 0.09,
+    "h": 0.04,
+    "seg": 10
+   },
+   "pos": [
+    -0.45,
+    0.5,
+    1.31
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "headlight",
+   "castShadow": false
+  },
+  {
+   "id": "headR",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.09,
+    "rBottom": 0.09,
+    "h": 0.04,
+    "seg": 10
+   },
+   "pos": [
+    0.45,
+    0.5,
+    1.31
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "mat": "headlight",
+   "castShadow": false
+  }
+ ],
+ "sockets": {
+  "bubble": {
+   "pos": [
+    0,
+    2.1,
+    0
+   ]
+  },
+  "headL": {
+   "pos": [
+    -0.45,
+    0.5,
+    1.33
+   ]
+  },
+  "headR": {
+   "pos": [
+    0.45,
+    0.5,
+    1.33
+   ]
+  }
+ },
+ "notes": "Tint only the \"body\" material with the car colour; snow and wheel stay white. Wheels sit at x \u00b10.61 so the width stays 1.4.",
+ "bounds": {
+  "min": [
+   -0.7,
+   0.006,
+   -1.3
+  ],
+  "max": [
+   0.7,
+   1.2,
+   1.33
+  ]
+ },
+ "vertexEstimate": 1080
+}

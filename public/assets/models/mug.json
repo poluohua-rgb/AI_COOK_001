@@ -1,0 +1,91 @@
+{
+ "name": "mug",
+ "version": 1,
+ "height": 0.42,
+ "width": 0.585,
+ "forward": "+Z",
+ "textures": {
+  "mug": "mug.png"
+ },
+ "materials": {
+  "ceramic": {
+   "map": "mug",
+   "color": "#FFFFFF"
+  }
+ },
+ "parts": [
+  {
+   "id": "body",
+   "prim": "cylinder",
+   "args": {
+    "rTop": 0.22,
+    "rBottom": 0.21,
+    "h": 0.42,
+    "seg": 16
+   },
+   "pos": [
+    0.0,
+    0.21,
+    0.0
+   ],
+   "mat": "ceramic",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     128
+    ],
+    "cap": [
+     0,
+     128,
+     128,
+     128
+    ]
+   }
+  },
+  {
+   "id": "handle",
+   "prim": "torus",
+   "args": {
+    "R": 0.1,
+    "r": 0.035,
+    "arc": 200,
+    "seg": 12
+   },
+   "pos": [
+    0.23,
+    0.22,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -100.0
+   ],
+   "mat": "ceramic",
+   "uv": {
+    "px": [
+     128,
+     128,
+     128,
+     128
+    ]
+   }
+  }
+ ],
+ "notes": "Handle on local +X. The torus lies in the XY plane and is rotated -100 deg about Z so its 200 deg arc is centred on +X.",
+ "bounds": {
+  "min": [
+   -0.22,
+   0.0,
+   -0.22
+  ],
+  "max": [
+   0.365,
+   0.42,
+   0.22
+  ]
+ },
+ "vertexEstimate": 217
+}

@@ -1,0 +1,120 @@
+{
+ "name": "menu_board",
+ "version": 1,
+ "height": 1.4,
+ "width": 0.12,
+ "forward": "-X",
+ "textures": {
+  "board": "menu_board.png"
+ },
+ "materials": {
+  "board": {
+   "map": "board",
+   "color": "#FFFFFF"
+  },
+  "frame": {
+   "color": "#C68F80"
+  }
+ },
+ "parts": [
+  {
+   "id": "board",
+   "prim": "box",
+   "args": {
+    "w": 0.08,
+    "h": 1.0,
+    "d": 1.2
+   },
+   "pos": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "mat": "board",
+   "uv": {
+    "faces": {
+     "nx": [
+      0,
+      0,
+      256,
+      512
+     ],
+     "px": [
+      0,
+      0,
+      16,
+      512
+     ],
+     "py": [
+      0,
+      0,
+      256,
+      16
+     ],
+     "ny": [
+      0,
+      0,
+      256,
+      16
+     ],
+     "pz": [
+      0,
+      0,
+      16,
+      512
+     ],
+     "nz": [
+      0,
+      0,
+      16,
+      512
+     ]
+    }
+   }
+  },
+  {
+   "id": "leg0",
+   "prim": "box",
+   "args": {
+    "w": 0.08,
+    "h": 1.4,
+    "d": 0.08
+   },
+   "pos": [
+    0.04,
+    0.7,
+    -0.55
+   ],
+   "mat": "frame"
+  },
+  {
+   "id": "leg1",
+   "prim": "box",
+   "args": {
+    "w": 0.08,
+    "h": 1.4,
+    "d": 0.08
+   },
+   "pos": [
+    0.04,
+    0.7,
+    0.55
+   ],
+   "mat": "frame"
+  }
+ ],
+ "notes": "The board faces -X; the code applies the 22 deg back tilt. menu_board.png is painted for the 1.2 x 1.0 face (u along +Z), so it looks right when stretched.",
+ "bounds": {
+  "min": [
+   -0.04,
+   0.0,
+   -0.6
+  ],
+  "max": [
+   0.08,
+   1.4,
+   0.6
+  ]
+ },
+ "vertexEstimate": 72
+}

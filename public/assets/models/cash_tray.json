@@ -1,0 +1,54 @@
+{
+ "name": "cash_tray",
+ "version": 1,
+ "height": 0.06,
+ "width": 1.1,
+ "forward": "+Z",
+ "textures": {
+  "trim": "wood_trim.png"
+ },
+ "materials": {
+  "wood": {
+   "map": "trim",
+   "color": "#FFFFFF"
+  }
+ },
+ "parts": [
+  {
+   "id": "tray",
+   "prim": "box",
+   "args": {
+    "w": 1.1,
+    "h": 0.06,
+    "d": 1.55
+   },
+   "pos": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "mat": "wood",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  }
+ ],
+ "bounds": {
+  "min": [
+   -0.55,
+   0.0,
+   -0.775
+  ],
+  "max": [
+   0.55,
+   0.06,
+   0.775
+  ]
+ },
+ "vertexEstimate": 24
+}

@@ -1,0 +1,81 @@
+{
+ "name": "crate",
+ "version": 1,
+ "height": 0.6,
+ "width": 0.64,
+ "forward": "+Z",
+ "textures": {
+  "trim": "wood_trim.png"
+ },
+ "materials": {
+  "wood": {
+   "map": "trim",
+   "color": "#FFFFFF"
+  },
+  "side": {
+   "map": "trim",
+   "color": "#C9A090"
+  }
+ },
+ "parts": [
+  {
+   "id": "box",
+   "prim": "box",
+   "args": {
+    "w": 0.6,
+    "h": 0.54,
+    "d": 0.85
+   },
+   "pos": [
+    0.0,
+    0.27,
+    0.0
+   ],
+   "mat": "side",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "id": "lid",
+   "prim": "box",
+   "args": {
+    "w": 0.64,
+    "h": 0.06,
+    "d": 0.89
+   },
+   "pos": [
+    0.0,
+    0.57,
+    0.0
+   ],
+   "mat": "wood",
+   "uv": {
+    "px": [
+     0,
+     0,
+     256,
+     256
+    ]
+   }
+  }
+ ],
+ "bounds": {
+  "min": [
+   -0.32,
+   0.0,
+   -0.445
+  ],
+  "max": [
+   0.32,
+   0.6,
+   0.445
+  ]
+ },
+ "vertexEstimate": 48
+}
