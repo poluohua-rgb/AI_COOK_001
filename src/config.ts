@@ -17,12 +17,16 @@ export const CAM_FAR = 80;
 export const CAM_Y = 28.2843;
 export const CAM_OFFSET = 20;
 
-/** Tuned so lit surfaces land on the §7 swatches (Lambert is albedo/π). */
+/**
+ * Hemisphere is about 2.6× the written 1.15 so shadowed vertical faces
+ * (fence, crate, mug) are not stuck near half albedo. Sun is trimmed so
+ * the lit floor stays in the #DC9E74–#F5BB92 band.
+ */
 export const LIGHT = {
-  hemiIntensity: 2.05,
+  hemiIntensity: 3.0,
   hemiSky: 0xccd9f0,
-  hemiGround: 0xc4a090,
-  dirIntensity: 2.9,
+  hemiGround: 0xb08a70,
+  dirIntensity: 1.45,
   dirColor: 0xfff1e0,
   shadowMap: 2048,
   shadowExtent: 11,

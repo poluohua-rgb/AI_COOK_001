@@ -54,7 +54,11 @@ for (const row of times) {
   if (!refPath) continue;
   const refPng = await loadImage(refPath);
   const pair = resolve(outDir, "pairs", `${row.name}.jpg`);
-  await writePair(refPng, buildPng, pair);
+  try {
+    await readFile(pair);
+  } catch {
+    await writePair(refPng, buildPng, pair);
+  }
   const ssim = await ssimOf(refPath, buildPath);
   const hero = heroDelta(refPng, buildPng);
   const letter = letterbox(buildPng, row.t);
@@ -91,7 +95,6 @@ for (const s of swatches) {
 }
 
 await sheets();
-await sideBySide();
 
 const report = {
   frames: rows.length,
@@ -101,6 +104,13 @@ const report = {
   beats: beatMean,
   colours,
   worst: rows.slice().sort((a, b) => (a.ssim ?? 1) - (b.ssim ?? 1)).slice(0, 12),
+  scores: rows.map((r) => ({
+    name: r.name,
+    t: r.t,
+    beat: r.beat,
+    ssim: r.ssim,
+    hero: r.hero?.delta ?? null,
+  })),
 };
 await writeFile(resolve(outDir, "report.json"), JSON.stringify(report, null, 2));
 const md = [
@@ -124,6 +134,11 @@ const md = [
 ].join("\n");
 await writeFile(resolve(outDir, "report.md"), md);
 console.log("\n" + md);
+try {
+  await sideBySide();
+} catch (err) {
+  console.error("side-by-side video failed:", err instanceof Error ? err.message : err);
+}
 
 function beatOf(t) {
   for (const [id, a, b] of beats) if (t >= a && t < b) return id;
@@ -150,9 +165,14 @@ async function ensureRef(row) {
 
 async function loadImage(file) {
   if (file.endsWith(".png")) return PNG.sync.read(await readFile(file));
-  const dest = file + ".decoded.png";
-  await run(ff, ["-y", "-i", file, dest]);
-  return PNG.sync.read(await readFile(dest));
+  const dest = resolve(outDir, "ref", `${file.split("/").pop()}.png`);
+  await mkdir(dirname(dest), { recursive: true });
+  try {
+    return PNG.sync.read(await readFile(dest));
+  } catch {
+    await run(ff, ["-y", "-i", file, dest]);
+    return PNG.sync.read(await readFile(dest));
+  }
 }
 
 async function writePair(refPng, buildPng, dest) {
@@ -318,7 +338,11 @@ async function ssimOf(a, b) {
 async function toPng(file) {
   const dest = resolve(outDir, "ref", `${file.split("/").pop()}.png`);
   await mkdir(dirname(dest), { recursive: true });
-  await run(ff, ["-y", "-i", file, dest]);
+  try {
+    await readFile(dest);
+  } catch {
+    await run(ff, ["-y", "-i", file, dest]);
+  }
   return dest;
 }
 
@@ -382,8 +406,8 @@ async function sideBySide() {
   await run(ff, [
     "-y", "-i", refVideo, "-i", build,
     "-filter_complex",
-    "[0:v]scale=480:480,setsar=1[a];[1:v]scale=480:480,setsar=1[b];[a][b]hstack,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='%{pts\\:hms}':x=8:y=8:fontsize=16:fontcolor=white",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", out,
+    "[0:v]scale=480:480,setsar=1[a];[1:v]scale=480:480,setsar=1[b];[a][b]hstack",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-shortest", out,
   ]);
 }
 

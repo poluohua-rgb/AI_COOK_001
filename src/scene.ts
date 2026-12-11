@@ -46,7 +46,7 @@ export async function createSceneApp(canvas: HTMLCanvasElement, opts: { debug: b
   const reduceRT = createReduceTarget();
   const blurRT = createReduceTarget();
   const composite = new Composite();
-  const outro = createOutro();
+  const outro = await createOutro();
 
   let renderAt: (t: number) => void;
 

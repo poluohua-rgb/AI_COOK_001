@@ -50,7 +50,7 @@ export function createEnvironment(assets: Assets): Environment {
   const snow = textureOf(assets, g.snow.texture);
   const snowMat = repeatTex(snow, 80 / g.snow.texWorldSize, 80 / g.snow.texWorldSize, "#D9DAE8");
   snowMat.emissive = new THREE.Color("#1A2030");
-  snowMat.emissiveIntensity = 0.18;
+  snowMat.emissiveIntensity = 0.06;
   const snowMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), snowMat);
   snowMesh.rotation.x = -Math.PI / 2;
   snowMesh.position.y = g.snow.y;

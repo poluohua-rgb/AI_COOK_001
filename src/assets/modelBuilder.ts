@@ -3,6 +3,7 @@ import {
   applyBoxUv,
   applyCylinderUv,
   applyRect,
+  applyRoundBoxUv,
   boxGeom,
   capsuleGeom,
   coneGeom,
@@ -121,7 +122,12 @@ function makeGeom(part: PartDef, texSize: { w: number; h: number } | null) {
       thetaLen,
     );
   }
-  else if (prim === "cone") geo = coneGeom(num(a, "r", 0.2), num(a, "h", 1), num(a, "seg", 16));
+  else if (prim === "cone") {
+    const arcDeg = typeof a.arc === "number" ? a.arc : null;
+    const thetaLen = arcDeg != null ? (arcDeg * Math.PI) / 180 : num(a, "thetaLen", Math.PI * 2);
+    const thetaStart = arcDeg != null ? -thetaLen / 2 : Math.PI;
+    geo = coneGeom(num(a, "r", 0.2), num(a, "h", 1), num(a, "seg", 16), thetaStart, thetaLen);
+  }
   else if (prim === "sphere") geo = sphereGeom(num(a, "r", 0.2), num(a, "wSeg", 16), num(a, "hSeg", 12), num(a, "thetaLen", Math.PI));
   else if (prim === "capsule") geo = capsuleGeom(num(a, "r", 0.1), num(a, "len", 0.3), num(a, "seg", 8));
   else if (prim === "torus") geo = torusGeom(num(a, "R", 0.3), num(a, "r", 0.05), num(a, "arc", 360), num(a, "seg", 24));
@@ -132,10 +138,20 @@ function makeGeom(part: PartDef, texSize: { w: number; h: number } | null) {
   if (texSize && part.uv) {
     const px = part.uv.px as Rect | undefined;
     const cap = part.uv.cap as Rect | undefined;
-    if (prim === "box" || prim === "roundBox") {
+    if (prim === "roundBox") {
+      applyRoundBoxUv(
+        geo,
+        { px, faces: part.uv.faces as Record<string, Rect> | undefined },
+        num(a, "w", 1),
+        num(a, "h", 1),
+        num(a, "d", 1),
+        texSize.w,
+        texSize.h,
+      );
+    } else if (prim === "box") {
       applyBoxUv(geo, { px, cap, faces: part.uv.faces as Record<string, Rect> | undefined }, texSize.w, texSize.h);
     } else if (prim === "cylinder" || prim === "cone") {
-      applyCylinderUv(geo, px, cap, texSize.w, texSize.h);
+      applyCylinderUv(geo, px, cap ?? px, texSize.w, texSize.h);
     } else if (px) applyRect(geo, px, texSize.w, texSize.h);
   }
   return geo;
@@ -147,7 +163,8 @@ function makeMat(key: string | undefined, def: MatDef | undefined, maps?: Map<st
   const fallback = (key && FALLBACK[key]) || def?.color || "#888888";
   const color = new THREE.Color(map ? def?.color || "#ffffff" : fallback);
   const emissive = new THREE.Color(def?.emissive || "#000000");
-  const ei = def?.emissiveIntensity ?? 0;
+  const ei = def?.emissiveIntensity ?? (def?.emissive ? 1 : 0);
+  const emissiveMap = def?.emissive && map ? map : null;
   const transparent = !!def?.transparent;
   const opacity = def?.opacity ?? 1;
   if (def?.type === "basic") {
@@ -158,6 +175,7 @@ function makeMat(key: string | undefined, def: MatDef | undefined, maps?: Map<st
       color,
       map,
       emissive,
+      emissiveMap,
       emissiveIntensity: ei,
       roughness: def.roughness ?? 0.5,
       metalness: def.metalness ?? 0.3,
@@ -165,7 +183,7 @@ function makeMat(key: string | undefined, def: MatDef | undefined, maps?: Map<st
       opacity,
     });
   }
-  return new THREE.MeshLambertMaterial({ color, map, emissive, emissiveIntensity: ei, transparent, opacity });
+  return new THREE.MeshLambertMaterial({ color, map, emissive, emissiveMap, emissiveIntensity: ei, transparent, opacity });
 }
 
 export function buildModel(def: ModelDef, maps?: Map<string, THREE.Texture>, texSize?: { w: number; h: number } | null): BuiltModel {
@@ -219,9 +237,15 @@ export function buildModel(def: ModelDef, maps?: Map<string, THREE.Texture>, tex
 
   root.updateMatrixWorld(true);
   const box = new THREE.Box3();
+  const v = new THREE.Vector3();
   for (const m of meshes) {
     if (!m.visible) continue;
-    box.expandByObject(m);
+    const pos = m.geometry.getAttribute("position");
+    if (!pos) continue;
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos as THREE.BufferAttribute, i).applyMatrix4(m.matrixWorld);
+      box.expandByPoint(v);
+    }
   }
   const size = box.getSize(new THREE.Vector3());
   const measured = { height: size.y, width: size.x };

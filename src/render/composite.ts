@@ -9,12 +9,22 @@ void main() {
 }
 `;
 
+const LIN_TO_SRGB = /* glsl */ `
+vec3 linToSrgb(vec3 c) {
+  vec3 lo = c * 12.92;
+  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(0.4166667)) - 0.055;
+  return mix(lo, hi, step(vec3(0.0031308), c));
+}
+`;
+
 const REDUCE_FS = /* glsl */ `
 precision highp float;
 in vec2 vUv;
 uniform sampler2D tScene;
 uniform float uH;
+uniform float uLinear;
 out vec4 frag;
+${LIN_TO_SRGB}
 void main() {
   bool top = gl_FragCoord.y > 1.0;
   vec3 acc = vec3(0.0);
@@ -22,7 +32,8 @@ void main() {
     float v = top
       ? 1.0 - (float(i) + 0.5) / uH
       : (float(i) + 0.5) / uH;
-    acc += texture(tScene, vec2(vUv.x, v)).rgb;
+    vec3 s = texture(tScene, vec2(vUv.x, v)).rgb;
+    acc += uLinear > 0.5 ? linToSrgb(s) : s;
   }
   frag = vec4(acc / 60.0, 1.0);
 }
@@ -52,9 +63,11 @@ precision highp float;
 uniform sampler2D tScene;
 uniform sampler2D tBlur;
 uniform float uOutro;
+uniform float uLinear;
 uniform float uH;
 uniform float uY0;
 out vec4 frag;
+${LIN_TO_SRGB}
 void main() {
   float r = 479.5 - gl_FragCoord.y;
   float y0 = uY0;
@@ -62,7 +75,8 @@ void main() {
   if (r >= y0 && r < y0 + h) {
     float v = 1.0 - (r - y0 + 0.5) / h;
     float u = gl_FragCoord.x / 480.0;
-    frag = vec4(texture(tScene, vec2(u, v)).rgb, 1.0);
+    vec3 s = texture(tScene, vec2(u, v)).rgb;
+    frag = vec4(uLinear > 0.5 ? linToSrgb(s) : s, 1.0);
   } else {
     bool topBar = r < y0;
     float u = gl_FragCoord.x / 480.0;
@@ -113,6 +127,7 @@ export class Composite {
       uniforms: {
         tScene: { value: null },
         uH: { value: GAME_VIEW.h },
+        uLinear: { value: 1 },
       },
       vertexShader: REDUCE_VS,
       fragmentShader: REDUCE_FS,
@@ -138,6 +153,7 @@ export class Composite {
         tScene: { value: null },
         tBlur: { value: null },
         uOutro: { value: 0 },
+        uLinear: { value: 1 },
         uH: { value: GAME_VIEW.h },
         uY0: { value: GAME_VIEW.y0 },
       },
@@ -166,8 +182,10 @@ export class Composite {
     const h = outro ? OUTRO_VIEW.h : GAME_VIEW.h;
     const y0 = outro ? OUTRO_VIEW.y0 : GAME_VIEW.y0;
     sceneTex.colorSpace = THREE.LinearSRGBColorSpace;
+    const linear = outro ? 0 : 1;
     this.reduceMat.uniforms.tScene.value = sceneTex;
     this.reduceMat.uniforms.uH.value = h;
+    this.reduceMat.uniforms.uLinear.value = linear;
     renderer.setRenderTarget(reduceRT);
     renderer.setViewport(0, 0, CANVAS_W, 2);
     renderer.clear();
@@ -181,6 +199,7 @@ export class Composite {
     this.composeMat.uniforms.tScene.value = sceneTex;
     this.composeMat.uniforms.tBlur.value = blurRT.texture;
     this.composeMat.uniforms.uOutro.value = outro ? 1 : 0;
+    this.composeMat.uniforms.uLinear.value = linear;
     this.composeMat.uniforms.uH.value = h;
     this.composeMat.uniforms.uY0.value = y0;
     renderer.setRenderTarget(null);

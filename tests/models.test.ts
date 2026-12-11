@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "fs";
 import { assertModelSize } from "../src/assets/modelBuilder";
 
-const names = ["hero", "chef", "customer", "car"];
+const names = ["hero", "chef", "customer", "car", "lantern", "mug", "gate", "cauldron"];
 
 describe("starter models", () => {
   for (const name of names) {

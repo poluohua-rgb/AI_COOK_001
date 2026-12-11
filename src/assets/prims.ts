@@ -76,7 +76,9 @@ export function sphereGeom(r: number, wSeg = 16, hSeg = 12, thetaLen = Math.PI, 
 }
 
 export function capsuleGeom(r: number, len: number, seg = 8) {
-  return new THREE.CapsuleGeometry(r, len, Math.max(2, seg >> 1), seg);
+  const geo = new THREE.CapsuleGeometry(r, len, Math.max(2, seg >> 1), seg);
+  geo.rotateY(Math.PI);
+  return geo;
 }
 
 export function torusGeom(R: number, r: number, arc = 360, seg = 24) {
@@ -84,8 +86,8 @@ export function torusGeom(R: number, r: number, arc = 360, seg = 24) {
   return new THREE.TorusGeometry(R, r, 8, seg, a);
 }
 
-export function coneGeom(r: number, h: number, seg = 16) {
-  return new THREE.ConeGeometry(r, h, seg);
+export function coneGeom(r: number, h: number, seg = 16, thetaStart = Math.PI, thetaLen = Math.PI * 2) {
+  return new THREE.ConeGeometry(r, h, seg, 1, false, thetaStart, thetaLen);
 }
 
 export function boxGeom(w: number, h: number, d: number) {
@@ -102,10 +104,59 @@ export function planeGeom(w: number, h: number) {
 
 export function latheGeom(points: number[][], seg = 16) {
   const v2 = points.map((p) => new THREE.Vector2(p[0], p[1]));
-  return new THREE.LatheGeometry(v2, seg);
+  const geo = new THREE.LatheGeometry(v2, seg);
+  geo.rotateY(Math.PI);
+  return geo;
 }
 
 const FACE_INDEX = ["px", "nx", "py", "ny", "pz", "nz"] as const;
+
+/** Rounded boxes have no face groups. UVs follow the viewer: nx runs along +Z. */
+export function applyRoundBoxUv(
+  geo: THREE.BufferGeometry,
+  uv: { px?: Rect; faces?: Record<string, Rect> } | undefined,
+  w: number,
+  h: number,
+  d: number,
+  texW: number,
+  texH: number,
+) {
+  if (!uv) return;
+  const n = geo.getAttribute("normal");
+  const pos = geo.getAttribute("position");
+  const uvs = geo.getAttribute("uv");
+  for (let i = 0; i < pos.count; i++) {
+    const nx = n.getX(i);
+    const ny = n.getY(i);
+    const nz = n.getZ(i);
+    const ax = Math.abs(nx);
+    const ay = Math.abs(ny);
+    const az = Math.abs(nz);
+    const X = pos.getX(i) / w + 0.5;
+    const Y = pos.getY(i) / h + 0.5;
+    const Z = pos.getZ(i) / d + 0.5;
+    let key = "px";
+    let u = 0;
+    let v = 0;
+    if (ax >= ay && ax >= az) {
+      key = nx > 0 ? "px" : "nx";
+      u = nx > 0 ? 1 - Z : Z;
+      v = Y;
+    } else if (ay >= az) {
+      key = ny > 0 ? "py" : "ny";
+      u = X;
+      v = ny > 0 ? 1 - Z : Z;
+    } else {
+      key = nz > 0 ? "pz" : "nz";
+      u = nz > 0 ? X : 1 - X;
+      v = Y;
+    }
+    const rect = (uv.faces && (uv.faces[key] || uv.faces.px)) || uv.px;
+    if (!rect) continue;
+    uvs.setXY(i, (rect[0] + u * rect[2]) / texW, 1 - (rect[1] + (1 - v) * rect[3]) / texH);
+  }
+  uvs.needsUpdate = true;
+}
 
 export function applyBoxUv(
   geo: THREE.BufferGeometry,

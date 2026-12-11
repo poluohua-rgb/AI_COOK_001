@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "capture": "node tools/capture.mjs --times ref",
-    "capture:video": "node tools/capture.mjs --all",
+    "capture:video": "node tools/capture.mjs --times all",
     "compare": "node tools/compare.mjs",
     "test": "vitest run",
     "postinstall": "npx playwright install chromium"

@@ -28,4 +28,4 @@ Bills fly for 0.35 s and must be landed by each wave's `land` time. Launches are
 
 ## Lighting
 
-Lambert divides albedo by π, so the written intensities (hemi 1.15, directional 2.1) render the floor well below the §7 swatches. The runtime uses hemi 2.05 and directional 2.9, with a small snow emissive lift. A single swatch can still miss when it lands on a plank seam or a shadow; the compare report’s ΔE table is the check.
+Three writes a normal render target in linear light and does not encode sRGB on that pass. The composite converts the scene to sRGB before the letterbox mix, and writes the canvas with a linear output so the encode happens once. With that in place, a hemisphere of 1.15 still leaves camera-facing vertical faces near half albedo. The runtime uses hemisphere 3.0 and directional 1.45. At t=0 the lit floor samples about (231, 180, 147), inside the artist’s #DC9E74–#F5BB92 band. Textures stay at the artist’s albedo.
